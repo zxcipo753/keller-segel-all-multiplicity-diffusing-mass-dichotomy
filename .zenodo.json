@@ -1,0 +1,34 @@
+{
+  "title": "A mass and motion alternative at the first singularity of planar parabolic–parabolic Keller–Segel flow",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "publication_date": "2026-12-28",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "email": "qianpeng@student.unimelb.edu.au"
+    }
+  ],
+  "description": "<p>We study the first finite singularity of planar parabolic–parabolic Keller–Segel flow for every fixed relaxation time τ &gt; 0. Under a two-snapshot predecessor condition, the supremum of limiting upper masses on disks of radius r = o(√(T − t)) with bounded rescaled height on a fixed enlargement is either 8π or at least 24π.</p><p>The first case is equivalent to strong resolution into separated profiles of mass 8π with arbitrary multiplicities and a fixed residual density of positive mass. The second forces an open interval of smooth convergence at a smaller scale with total mass 8πk for an integer k ≥ 3. The predecessor condition holds automatically through total mass 32π. Strong resolution holds unconditionally through total mass 24π.</p><p>The release includes the preprint, its LaTeX source and a Python program for finite arithmetic checks.</p>",
+  "keywords": [
+    "Keller–Segel flow",
+    "chemotaxis",
+    "mass quantization",
+    "blow-up",
+    "parabolic equations",
+    "strong resolution"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/keller-segel-all-multiplicity-diffusing-mass-dichotomy",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    }
+  ]
+}

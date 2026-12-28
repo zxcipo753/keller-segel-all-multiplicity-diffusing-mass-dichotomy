@@ -1,0 +1,2523 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[width=155mm,height=237mm,centering,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{enumitem,needspace}
+\usepackage[unicode,hidelinks,bookmarksnumbered,bookmarksdepth=2]{hyperref}
+\hypersetup{
+  pdftitle={A mass and motion alternative at the first singularity of planar parabolic--parabolic Keller--Segel flow},
+  pdfauthor={Peiwei Wu and Qian Peng},
+  pdfsubject={Strong resolution at arbitrary multiplicity and a local mass dichotomy},
+  pdfkeywords={Keller--Segel flow, chemotaxis, mass quantization, concentration, blow-up}
+}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\raggedbottom
+\frenchspacing
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\setcounter{secnumdepth}{1}
+\setlist{leftmargin=1.85em,topsep=.45\baselineskip,itemsep=.2\baselineskip,parsep=0pt}
+\newtheoremstyle{statement}{.8\baselineskip}{.5\baselineskip}{\normalfont}{}%
+  {\bfseries}{.}{.5em}{}
+\theoremstyle{statement}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem*{basecase}{Base theorem}
+\newtheorem*{proposition}{Proposition}
+
+\title{\LARGE A mass and motion alternative at the first singularity\\
+  of planar parabolic--parabolic Keller--Segel flow}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{\texttt{qianpeng@student.unimelb.edu.au}}}}
+\date{December 28, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We study a first finite singularity of planar Keller--Segel flow with a diffusing signal and arbitrary fixed relaxation time \(\tau>0\).
+We measure the mass on disks of radius \(r=o(\sqrt{T-t})\) for which \(r^2u\) stays bounded on a fixed enlargement.
+Under a condition comparing two time slices, the supremum of the limiting upper disk masses is either \(8\pi\) or at least \(24\pi\).
+The first case is equivalent to strong \(L^1\) resolution into separated profiles of mass \(8\pi\) and a fixed remainder of positive mass, with no bound on the multiplicity at a point.
+In the second case a rescaled limit is smooth on an open time interval and has mass \(8\pi k\) for an integer \(k\ge3\).
+The two-slice condition holds automatically for total mass at most \(32\pi\).
+For total mass at most \(24\pi\) we prove strong resolution unconditionally.
+\end{abstract}
+
+\section{Main results}\label{sec:1}
+
+When several peaks approach one point, the mass of the limiting atom alone gives no information about
+how the peaks move on their own scales. We ask two questions. Does the density resolve into individual
+profiles along every sequence of times approaching the singularity? Are the limiting profiles
+stationary in rescaled coordinates?
+
+We study the planar Keller--Segel system~\cite{KellerSegel} with a diffusing signal. For background on
+the parabolic--parabolic model, see Calvez and Corrias~\cite{CalvezCorrias}. On \(\mathbb R^2\) the
+equations are
+\[
+ u_t=\operatorname{div}J,\qquad J=\nabla u-u\nabla c,\qquad
+ \tau c_t=\Delta c+u,\qquad 0<\tau<\infty.
+\]
+Let \((u,c)\) be a classical solution with \(u\ge0\) of constant finite mass \(M\). On every compact
+positive time strip assume that \(u\) and \(\|\nabla c\|_{L^2_x}\) are bounded. Assume also that \(c\)
+is the heat solution up to one additive constant. Let \(T\) be the first finite singular time, with
+unbounded limsup of the density maximum. Set
+\[
+ d(t)=\sqrt{T-t},\qquad m=8\pi,\qquad
+ Q_{\lambda,z}(x)=\frac{8\lambda^2}{(\lambda^2+|x-z|^2)^2}.
+\]
+
+Each \(Q_{\lambda,z}\) has mass \(m\), independently of its width \(\lambda\) and center \(z\). We call
+the expansion \eqref{eq:2} below \emph{strong resolution}, allowing arbitrary positive integer
+multiplicities unless a smaller range is specified. Write \(u(t)(D)=\int_Du(x,t)\,dx\). In a frame
+centered at \((x_i,t_i)\) with spatial scale \(r_i\), the rescaled density measure is
+\[
+ U_i(s,dy)=r_i^2 u(x_i+r_i y,t_i+r_i^2s)\,dy.
+\]
+\Needspace{6\baselineskip}
+\noindent
+We allow arbitrary centers, \(t_i\to T\), \(r_i\downarrow0\) and \(d(t_i)/r_i\to D_*\in(0,\infty]\). We
+use compact time intervals in \((-\infty,D_*^2)\). A frame is \emph{active} if, after passage to a
+subsequence, there exist such an interval \(I\), a fixed \(\phi\in C_c^\infty(\mathbb R^2)\) and
+\(s_i,s'_i\in I\) such that
+\[
+ \liminf_{i\to\infty}\big|\langle\phi,U_i(s_i)-U_i(s'_i)\rangle\big|>0.
+\]
+\emph{Stationarity at shrinking scales} means that no frame is active.
+
+The next two tests use only the original density. Neither requires a terminal trace, a profile
+decomposition or a prescribed number of peaks.
+
+\medskip\noindent\textbf{Predecessor test} \((P_4)\). Take any joint vague limit \(U_i(0)\to\mu,\ U_i(-1)\to\nu\). Require
+\begin{equation*}\tag{P}\label{eq:P}
+       \mu(\{0\})\ge4m\quad\Longrightarrow\quad
+       \limsup_{h\downarrow0}\frac{\nu(B_h(0))}{h}=+\infty .
+\end{equation*}
+This compares just two snapshots, one parabolic time step apart. A positive earlier atom suffices,
+however small. Even a nonatomic earlier measure is allowed by the test if it has infinite upper linear
+density at that point. No continuity or comparison of the two masses is part of the hypothesis.
+\par\medskip\noindent\textbf{Height test} \((H_p)\). For one fixed \(m\le p<3m\), whenever
+\(r_i=o(d(t_i))\) and \(u(t_i)(B_{r_i}(x_i))\ge p\),
+\begin{equation*}\tag{H}\label{eq:H}
+                   r_i^2\sup_{B_{2r_i}(x_i)}u(t_i)\longrightarrow\infty.
+\end{equation*}
+One can take \(p=20\pi\). No rate is required. Any fixed enlargement factor greater than one works.
+
+\pdfbookmark[2]{Theorem~\ref{thm:A}. All multiplicities}{result-a}
+\begin{theorem}[All multiplicities]\label{thm:A}
+In the stated solution class the following are equivalent.
+
+\begin{enumerate}
+\item \((P_4)\) and \((H_p)\) for one \(p\in[m,3m)\).
+\item Strong resolution and stationarity at shrinking scales.
+\item Stationarity at shrinking scales alone.
+\end{enumerate}
+
+Under \((P_4)\) alone, \emph{strong resolution itself is equivalent to \eqref{eq:H}}. All admissible
+choices of \(p\) give the same answer. The lower endpoint is sharp. Every resolved singularity violates
+the corresponding test at each \(0<p<m\). The exclusion of the upper endpoint \(3m\) reflects the use
+of finite disks in a possible smooth limit of total mass exactly \(3m\).
+\end{theorem}
+
+\pdfbookmark[2]{Theorem~\ref{thm:B}. Mass spectrum and local obstruction}{result-b}
+\begin{theorem}[Mass spectrum and local obstruction]\label{thm:B}
+Under \((P_4)\) the solution admits a full narrow trace and satisfies the transport estimate
+\eqref{eq:19}. The parabolic limit at each terminal atom is a stationary single pole. At every scale
+\(r_i=o(d(t_i))\), an atom-free nonzero time slice of a limiting family has total mass
+\[
+                    m\quad\text{or}\quad km,\qquad 3\le k\le\lfloor M/m\rfloor .
+\]
+In particular \(2m\) is missing. Failure of resolution in this class forces an \emph{open interval} of
+locally smooth convergence with a common total \(km\), \(k\ge3\). Conversely any such interval
+precludes resolution. This is a local obstruction. A terminal atom of mass \(\alpha\) that fails to
+resolve forces one of these intervals with \(km\le\alpha\) at its own smaller scales. Thus if
+\(k_0\ge3\) is the least such index anywhere, every atom of mass less than \(k_0m\) resolves. With no
+such index the conclusion holds at all masses. The existence of such an interval remains open.
+\end{theorem}
+
+\Needspace{14\baselineskip}
+\pdfbookmark[2]{The mass dichotomy}{mass-gap}
+\noindent\textbf{The mass dichotomy.}
+Assume \eqref{eq:P} and fix \(\sigma>0\). Consider sequences of disks with
+\[
+ r_i=o(d(t_i)),\qquad \sup_i r_i^2\sup_{B_{(1+\sigma)r_i}(x_i)}u(t_i)<\infty.
+\]
+Allowing the height bound to depend on the sequence, define
+\[
+ \mathcal B_\sigma=\sup_{(t_i,x_i,r_i)}\limsup_{i\to\infty}u(t_i)(B_{r_i}(x_i)).
+\]
+Then
+\[
+ \mathcal B_\sigma=8\pi\ \Longleftrightarrow\ \text{\eqref{eq:2} holds},\qquad
+ \mathcal B_\sigma\ge24\pi\quad\text{otherwise}.
+\]
+Section~\ref{sec:20} also gives a version of \eqref{eq:H} that permits exceptional times.
+
+For general finite mass there are three mutually exclusive possibilities. Either two snapshots violate
+\eqref{eq:P}, or \eqref{eq:P} holds and a smooth interval of mass in \(8\pi\{3,4,\ldots\}\) occurs, or
+strong resolution holds with stationarity at shrinking scales. In the first case stationarity fails.
+Whether \eqref{eq:2} alone precludes this case remains open.
+
+A local cap strictly below \(4m\) on balls of some fixed multiple of \(d(t)\) implies \((P_4)\). This
+covers \(M\le32\pi\) by \S~\ref{sec:13}. Both tests allow arbitrary multiplicities. The predecessor
+test only examines the earlier measure behind concentrations of at least four quanta. Neither test has
+been deduced at arbitrary mass.
+
+\pdfbookmark[2]{Base theorem. Through the second quantum}{base}
+\begin{basecase}[Through the second quantum]
+Suppose that for some \(\kappa,\eta>0\) and every sufficiently late \(t<T\),
+\begin{equation}\label{eq:1}
+ \sup_x\int_{B_{\kappa d(t)}(x)}u(t)\le 3m-\eta.
+\end{equation}
+Then there are a nonempty finite set \(S\) of points \(a\), integers \(n_a\in\{1,2\}\), a fixed
+nonnegative \(u_*\in L^1\) of strictly positive mass, and \(C^1\) branches of nondegenerate local
+maxima \(\xi_{aj}\), \(1\le j\le n_a\), such that
+\begin{equation}\label{eq:2}
+ \begin{split}
+ &\left\|u(t)-u_*-\sum_{a,j}Q_{\lambda_{aj}(t),\xi_{aj}(t)}\right\|_1\to0,
+ \quad M=\|u_*\|_1+m\sum_a n_a,\\
+ &\lambda_{aj}=\sqrt{8/u(\xi_{aj},t)}=o(d),\qquad \xi_{aj}=a+o(d),\\
+ &\frac{|\xi_{aj}-\xi_{bk}|}{\max(\lambda_{aj},\lambda_{bk})}\to\infty
+ \quad\big((a,j)\ne(b,k)\big),\\
+ &\lambda_{aj}^2u(\xi_{aj}+\lambda_{aj}y,t)\longrightarrow Q_{1,0}(y)
+ \quad\text{in } C^2_{\mathrm{loc}}.
+ \end{split}
+\end{equation}
+\end{basecase}
+In particular \eqref{eq:1} is automatic for \(M\le24\pi\), including \(M=16\pi\). The endpoint uses
+\S~\ref{sec:13}, which is independent of the rest of the proof. No bound on accumulated dissipation,
+peak height, moment or absolute entropy is imposed. A second sufficient hypothesis, with arbitrary
+total mass, is existence of a full-mass narrow terminal trace with every atom strictly smaller than
+\(24\pi\). Indeed tightness then gives \eqref{eq:1} even on sufficiently small fixed balls.
+
+The conclusion describes a singularity if it occurs. It does not construct a double collision. In
+particular \(M>8\pi\) is necessary for finite-time blow-up. No implication from supercritical mass to
+finite lifespan is used.
+
+\Needspace{6\baselineskip}
+\subsection{Why two different time estimates are needed}
+
+Two very narrow peaks can have large negative interaction energy and small instantaneous dissipation.
+On such slices each peak must feel the other. Balancing that force with an \(L^2\) signal error
+requires a long range of spatial scales around each peak. We average the differentiated signal equation
+over those scales. This bounds displacement even when the time integral of dissipation is arbitrarily
+large.
+
+One still has to rule out extra mass between a pair and the parabolic scale. A test which shrinks
+towards the pair works on the intervening annuli. Its error at the inner boundary need not be summable
+for an individual ending time. Integrating in the ending time gives a uniform bound. The two arguments
+are in \S\S~\ref{sec:5} and~\ref{sec:10}.
+
+The base argument uses a one-sided energy estimate, backward extraction, force and mass deficit
+estimates, and a comparison between a positive exterior bump and the deficit. In particular, we do not
+assume a quantized terminal trace to prove the two-peak case. We can decrease \(\eta\) to be below
+\(m/4\) throughout.
+
+Sections~\ref{sec:14}--\ref{sec:20} prove the general criterion. The three-site estimate of
+\S~\ref{sec:15} yields local transport away from concentrations of four or more quanta. We use
+\eqref{eq:P} to control their possible positions. The induction in \S\S~\ref{sec:17}--\ref{sec:19} then
+separates the profiles within a cluster without bounding their number. Section~\ref{sec:21} shows that
+the least smooth obstruction has finite action on compact time intervals, only simple atoms and an open
+dense set of smooth future times. Appendix~\ref{sec:A} proves the analytic facts used in the argument.
+
+\Needspace{7\baselineskip}
+\section{Energy at a specified scale}\label{sec:2}
+
+Write \(P_h=\exp(h\Delta)\), \(I(v)=\int|\nabla v|^2/v\), with zero cost where both numerator and
+denominator vanish. Use \(v,C\) for a rescaling of the solution or a localization specified below. Put
+\[
+ j=\nabla v-v\nabla C,\quad q=C_t,\quad
+ D=\int |j|^2/v+\tau\int q^2,\qquad
+ G_r=\int_0^{r^2}P_h\,dh .
+\]
+Space in units \(r\) multiplies the density and \(q\) by \(r^2\), the flux by \(r^3\), and \(D\) by
+\(r^2\). Time-integrated action is invariant. Appendix~\ref{sec:A.1} proves
+\begin{equation}\label{eq:3}
+ \|\nabla C\|_{2,\infty}\le C_0,\quad
+ \|\nabla P_h C\|_\infty+\|\Delta P_h C\|_2\le C_0 h^{-1/2}.
+\end{equation}
+The first norm is weak \(L^2\). Constants are uniform in late slices and in parabolic changes of scale.
+The same estimates pass to ancient limits by weak compactness and heat smoothing. All passages to a
+static field below use
+\begin{equation}\label{eq:4}
+ \nabla C(t)=P_H\nabla C(t-\tau H)
+       +\int_0^H\nabla P_h v(t-\tau h)\,dh.
+\end{equation}
+The first term costs \(O(H^{-1/2})\), the part with \(0<h<\epsilon\) costs \(O(\sqrt\epsilon)\) in
+\(L^1\), and bounded positive ages pass to the limit by the Gaussian tails. In localized equations the
+added signal source is included in the integral.
+
+Use the difference \(F_r=E_r-E\), where \(E\) is free energy and \(E_r\) has entropy of \(P_{r^2}v\),
+pairing \(-\int vP_{r^2}C\), and field term \(\tfrac12\int\nabla C\cdot P_{r^2}\nabla C\). In this
+proof the entropy difference is the heat drop \(B_r(v)=\int_0^{r^2}I(P_hv)\,dh\). No absolute entropy
+is needed. If \(g=\Delta C+v\), completion of the field square gives
+\begin{equation}\label{eq:5}
+ F_r=-B_r(v)+\tfrac12\int vG_rv-\tfrac12\int gG_rg.
+\end{equation}
+Appendix~\ref{sec:A.1} justifies the heat-drop convention by a relative entropy calculation. The high
+frequency pairings are finite since \((I-P_h)C\) is in \(L^2\). Equivalently the last two terms
+together equal
+\(\int v(I-P_{r^2})C-\tfrac12\int\nabla C\cdot(I-P_{r^2})\nabla C\).
+
+The estimates needed on a regular strip are
+\begin{equation}\label{eq:6}
+ |\partial_{\log r}F_r|\le C,\qquad F_r'\ge cD-C/r^2 .
+\end{equation}
+Along the exact flow the derivative of \(E_r\) pairs \(j\) with \(-P_{r^2}\nabla\log P_{r^2}v+\nabla
+P_{r^2}C\), and \(q\) with \(-P_{r^2}(v+\Delta C)\). Use Jensen, \(I(P_hv)\le M/h\), \eqref{eq:3}, and
+Young. The fine derivative is \(-D\). With the reference convention the extra terms cancel on removing
+the entropy correction. The exact scale identity is
+\begin{equation}\label{eq:7}
+ \partial_{\log r}F_r=-2r^2 I(P_{r^2}v)+r^2\|P_{r^2/2}v\|_2^2
+                 -r^2\|P_{r^2/2}(v+\Delta C)\|_2^2 .
+\end{equation}
+
+We use these estimates for ancient smooth bounded limits too. Here are details for the low frequencies.
+On each finite strip a bounded density gives bounded drift by \eqref{eq:4} and a uniform earlier slice.
+Unit square suprema of \(v\) are summable uniformly on compact strips by the interior parabolic \(L^1\)
+bound of Appendix~\ref{sec:A.1}, applied on slightly larger cylinders. Derivative bounds on smaller
+cylinders are bounded by a constant times the corresponding enlarged density integrals, by the linear
+density equation with smooth bounded drift and its derivatives. Nonnegativity and Taylor's inequality
+then bound \(\int I(v)\,dt\) on the strip. The forced heat solution from an earlier slice has \(\Delta
+C,C_t\) in space-time \(L^2\) there by the heat energy estimate, and the homogeneous contribution uses
+\eqref{eq:3}. For a bounded ancient limit, \eqref{eq:3} for all \(h>0\) follows also by integrating the
+source kernel to infinite age, using the inherited bounds for fixed \(h\). To differentiate
+\eqref{eq:5}, one can use the relative entropy chain rule of Appendix~\ref{sec:A.1} on the two
+densities with the same reference, then subtract its correction. For the field retain the multiplier
+\(I-P_{r^2}\) before differentiating, or cut away frequencies below \(\epsilon\) first. The
+differentiated field pairs \(q\) with \(-(I-P_{r^2})\Delta C\), so convergence follows in \(L^2\). The
+undifferentiated high frequency energy is finite by the heat representation, or by integrating
+\(\|\Delta P_{h/2}C\|_2^2\) up to \(r^2\) on regular slices. This proves \eqref{eq:6} without a global
+Dirichlet integral at frequency zero.
+
+\Needspace{6\baselineskip}
+\subsection{The one-sided estimate}
+
+On slices in unit coordinates with
+\begin{equation}\label{eq:8}
+ \|v\|_1+\|\nabla C\|_{2,\infty}+\|g\|_2+\|j/\sqrt v\|_2\le A,
+\end{equation}
+Sections~\ref{sec:A.2}--\ref{sec:A.4} prove the following single-slice facts.
+
+\begin{itemize}
+\item An atom of a vague limit has mass an integer multiple of \(m\). It is exhausted by separated
+\(Q\)'s, with local strong \(L^2\) convergence in the units of each extracted profile. If the total
+mass bound is \(3m-\eta\), an atom larger than \(m\) has exactly two profiles.
+\item If all unit balls have mass at most \(2m-\epsilon\), then \(|F_1|\le C(A,\epsilon)\). The
+single-slice arguments use only \eqref{eq:8}, with no time evolution. They apply also to a nonnegative
+smooth cutoff density with finite indicated flux cost, using \(\sqrt v\) in the estimates.
+\end{itemize}
+
+We record the uncapped direction with the extra term needed below. Along any sequence satisfying \eqref{eq:8},
+\begin{equation}\label{eq:9}
+ F_1\ge -C,\qquad
+ F_1\ge c\log(1/b)-C
+ \quad (b\to0).
+\end{equation}
+In the second bound \(b\) is the distance between two extracted centers, with both widths \(o(b)\).
+Here and below a sequential proof with finite constants on a further subsequence suffices for a uniform
+assertion by contradiction, taking a smaller fixed exponential rate when necessary.
+
+Indeed choose a maximal separated family of vanishing-scale profiles, allowing spatial translations to
+infinity. Write \(z_j,\lambda_j\) for their parameters and
+\(h(x)=\min(1,\min_j\max(\lambda_j,|x-z_j|))\).
+The small mass radius is at least \(c h\). Otherwise the distance-to-boundary selection of
+Appendix~\ref{sec:A.2} in a ball of radius \(h/4\) produces another profile, since strong local \(L^2\)
+excludes this failure at bounded distance in an old profile's units. Squaring \eqref{eq:A1} on a
+bounded overlap cover at radii \(c'h\) gives \(\int h^2v^2\le C\). Consequently
+\(B_1\le 2\int v\log(1/h)+C\).
+For clarity, \(\int v\log_+(h^2v)\le\int h^2v^2\). Cut out fixed neighborhoods of the finitely many
+limiting groups, using square-root cutoffs with bounded derivatives. On these pieces the negative
+entropy of the heat image is bounded by the Gaussian tail. The remaining piece has bounded Fisher
+information by the exterior estimate in Appendix~\ref{sec:A.4} from \eqref{eq:8} and its \(L^2\) bound.
+Use subadditivity of the heat drop.
+
+For each profile the integral of \((m-v(B_s(z_j)))_+\) against \(ds/s\) from \(\lambda_j\) to 1 is
+bounded. Up to one sixteenth of the nearest separation use \eqref{eq:A2}, whose errors are \(C\sqrt
+s\), transition mass and the outer integral of \(Cs/|x-z_j|\). Each integrates by Fubini. The estimate
+starts at a large fixed multiple of the width, losing bounded log length. Beyond twice the nearest
+separation two cores already give more than \(m\), and the intervening factor costs a constant. Thus
+the log potential at \(x\) is at least \(m\log(1/h(x))-C\), by including \(B_{s/2}(z_j)\) in \(B_s(x)\)
+for \(s\ge2h(x)\). For \(x\) in a core disk containing \(3m/4\) of the first profile of a close pair
+one can count at least \(3m/2\) for \(4b<s<1\). This adds a fixed positive multiple of \(\log(1/b)\)
+after integration in \(x\). Now use the kernel \(G_1=(2\pi)^{-1}\log_+(1/|x|)+O(1)\), \(m/(4\pi)=2\)
+and \(\int gG_1g\le A^2\). This proves \eqref{eq:9}.
+
+Apply \eqref{eq:9} at \(r'=r/\sqrt{1+r^2D}\) and use \eqref{eq:6} to change radius. On strips with a
+regular past of length \(r^2\) this gives
+\begin{equation}\label{eq:10}
+ F_r\ge-C(1+\log(1+r^2D)),\qquad F_r\ge-C.
+\end{equation}
+For the second inequality, a very negative value forces exponential growth of \(-F_r\) going backwards
+in \(r^2\) time units by \eqref{eq:6}, impossible for one regular unit of past time. All such
+differential arguments use absolutely continuous representatives and almost-everywhere slice bounds.
+
+If at a \emph{specified} time \(t\) every \(r\)-ball has mass at most \(2m-\epsilon\), and both past
+and future have a fixed positive multiple of \(r^2\) of regular time, then
+\begin{equation}\label{eq:11}
+ |F_r(t)|\le C_\epsilon,\quad
+ \int_{t-\gamma r^2}^{t+\gamma r^2}D\le C_\epsilon .
+\end{equation}
+Here and later constants may depend on the fixed time multiple. In \(r\) units use \(F_{1/2}\). Until
+the half-radius cap loses half its margin, the capped estimate at the reduced radius gives
+\(|F_{1/2}|\le C(1+\log(1+D))\). Starting at a large positive \(K\), \eqref{eq:6} then gives
+\(F_{1/2}'\ge cD\) and \(D\ge c\exp(F_{1/2}/C)\). Both elapsed time and \(\int\sqrt D\) before exit are
+exponentially small in \(K\). Testing a smooth ball cutoff in the continuity equation shows that exit
+would require a fixed positive transport. Hence such \(K\) is impossible. Apply the bound again at each
+time before exit with the smaller cap, and integrate \eqref{eq:6}. On a sufficiently short two-sided
+interval the resulting action bound prevents exit by Cauchy--Schwarz. This proves \eqref{eq:11}.
+
+Finally if \(F_r(t)\le C_1\), \eqref{eq:6} at \(s=\sqrt Lr\) and \eqref{eq:10} at the earlier endpoint give
+\begin{equation}\label{eq:12}
+ \int_{t-Lr^2}^t D\le C(1+C_1+\log L),\qquad L\ge1,
+\end{equation}
+as long as an additional past of length \(s^2\) is available and the scales are in range. This estimate
+only uses an upper bound at the last slice.
+
+\Needspace{7\baselineskip}
+\section{Backward extraction and interior regularity}\label{sec:3}
+
+Here are the two consequences of the energy control and small mass regularity needed for taking limits.
+
+\noindent\textbf{Backward extraction.} At scales \(r_i\downarrow0\) and prescribed times \(t_i\), let a
+translated rescaling have vague limit \(\mu\) at time zero. If \eqref{eq:12} holds uniformly up to
+\(L_i\to\infty\), then
+\begin{equation}\label{eq:13}
+                  \|\mu\|\in m\mathbb N_0 .
+\end{equation}
+Here only mass seen at finite distance in these coordinates is counted. A uniform action bound on a
+fixed backward time interval, integrated in all space, likewise makes each atom on its last slice
+integral in units of \(m\). The assertion remains true for an ancient bounded solution in fixed units
+if \eqref{eq:12} holds out to arbitrarily large past ages.
+
+To see this, split the past in the \(r_i\) units into ages up to 1 and then \([4^{j-1},4^j]\), with
+costs \(a_j\). Choose \(N_i\to\infty\) slowly, so \(4^{3N_i}\le L_i\), and at every scale \(2^kr_i,\
+N_i\le k\le 2N_i\), the last slice tends to \(\|\mu\|\delta_0\). This is a finite diagonal argument on
+compact tests followed by dilation of the fixed finite measure \(\mu\). For shrinking rescalings keep
+\(2^{3N_i}r_i\to0\). Since \(\sum_{0\le j\le 3N_i}a_j\le C(1+N_i)\), some such \(k\) satisfies
+\[
+                  \sum_{j=0}^{3N_i}2^{-|j-k|}a_j\le C.
+\]
+In the new units action is bounded on compact strictly negative intervals. From time \(-4^{-l}\) to
+zero the integral of \(\sqrt D\) is \(O(2^{-l/2})\) by Cauchy--Schwarz. The continuity equation gives a
+continuous vague limit up to time zero. Cutoffs of gradient \(O(1/R)\) show that its mass is constant
+and the limiting measures are uniformly tight on compact time intervals.
+
+We recall the positivity argument since we also use it without action. On cylinders with slice masses
+uniformly below a small threshold, \eqref{eq:3} and the interior estimate in Appendix~\ref{sec:A.1}
+give smooth compactness of \(u,\nabla c\) on smaller cylinders. Thus only finitely many atoms are
+possible at each interior time of any time-continuous local measure limit, and the rest is smooth off
+those atoms. An atom below the small threshold would itself have a regular cylinder. If the final
+measure is a point mass, a diffuse support point at an earlier time can be joined to a distant empty
+terminal disk by a path missing the finitely many atoms of that earlier slice. Traverse it in a short
+fixed time, then stay on the disk. Continuity gives small cylinder masses along the first part, uniform
+tightness on the last part. For a moving disk use a translated and scaled copy of
+\(\psi(y)=\exp[-1/(1-|y|^2)]\) on \(|y|<1\), extended by zero. Direct differentiation gives
+\(\Delta\psi-B|\nabla\psi|\ge-C(1+B^2)\psi\).
+For radius \(a\) and center \(z\) the logarithm of the tested mass can therefore decrease at rate at most
+\begin{equation}\label{eq:14}
+ C\big(a^{-2}+\|\nabla c\|_{\infty,B_a(z)}^2+|z'|^2+|a'|^2\big).
+\end{equation}
+The positive resulting terminal integral is a contradiction. This proof uses regularity on earlier tops
+and passage to the last slice by continuity.
+
+At almost every negative time Fatou now gives a subsequence of slices satisfying \eqref{eq:8}.
+Appendix~\ref{sec:A.3} quantizes the atoms on that slice, proving \eqref{eq:13}. To quantify an
+individual atom, first zoom in by a further factor tending slowly to zero at the specified slice, so
+the atom alone remains. The given backward bound supplies \eqref{eq:12} in these smaller units. The
+same proof applies at a localized center where vanishing rescalings are exact solutions on compact
+sets, provided the extra sources in the global transport estimate vanish in the rescaling.
+
+\Needspace{4\baselineskip}
+\emph{Subcritical cylinder estimate.} In a backward cylinder whose every slice has mass at most
+\(m-\epsilon\), the density and signal gradient on a fixed smaller cylinder are bounded in cylinder
+units by a constant depending on \(\epsilon\) and the background bounds. This improves the small
+threshold when there is a genuine subcritical margin.
+
+Indeed, failure gives, by maximizing density times squared distance to the parabolic boundary excluding
+the top, a bounded ancient smooth limit with value 1 at the origin, mass at most \(m-\epsilon\), and
+\eqref{eq:3}. Interior compactness follows as in Appendix~\ref{sec:A.1} once the density is bounded.
+Mass is conserved on finite strips by cutoffs since the drift is bounded. At a fixed regular final
+slice \(F_1\le C\) by \eqref{eq:5}, bounded density and the integrability of \(G_1\). The ancient
+version of \eqref{eq:10}--\eqref{eq:12} gives \eqref{eq:13} for its whole mass, impossible. The
+gradient estimate follows from \eqref{eq:4} locally as in Appendix~\ref{sec:A.1}. The proof only uses
+the actual heat system in the cylinder and the scale-invariant bounds \eqref{eq:3} from the original
+solution.
+
+\Needspace{7\baselineskip}
+\section{What very negative fine energy forces on one slice}\label{sec:4}
+
+For \S\S~\ref{sec:4}--\ref{sec:5} work in a time interval of length at most one, with unit spatial
+scale, total density mass at most \(3m-\eta\), and \eqref{eq:6} at radii at most one. The cutoff
+version below also satisfies these hypotheses. We write \(F=F_1\). On a regular unit slice suppose
+\begin{equation}\label{eq:15}
+             n-C_0\le F\le n+C_0,\qquad D\le e^{\beta n}.
+\end{equation}
+There are fixed \(a,B>0\) and sufficiently small fixed \(\beta>0\) with the following properties as
+\(n\to\infty\). There are two centers \(z_1,z_2\), \(b=|z_1-z_2|\), and two widths such that
+\begin{equation}\label{eq:16}
+ e^{-Bn}\le b\le e^{-an},\qquad
+ \lambda_j\le \exp(-e^{an}),\qquad
+ v(B_{b/8}(z_j))\ge m-C\exp(-c e^{an}).
+\end{equation}
+In either core, at all intermediate radii much larger than its width and much smaller than \(b\), the
+captured mass is \(m+o(1)\). The last assertion is uniform in this sequential sense. No \(o(1)\) bound
+is being multiplied by the number of time intervals.
+
+Here are the details. Change to units \(\sigma=e^{-\beta n/2}\). The scale cost in \eqref{eq:6} is at
+most \(C\beta n/2\), so \(F_\sigma\ge n/2\) for small \(\beta\). In these units \eqref{eq:8} holds with
+a fixed constant. A pair at vanishing distance must occur. More precisely let \(p=3m/2\) and take the
+least radius containing \(p\). A positive lower bound in the new units would give the capped estimate
+at a fixed radius, contradicting \(F_\sigma\to\infty\). At a realizing center Appendix~\ref{sec:A.3}
+gives an atom of exactly \(2m\), exhausted by two profiles. Their separation in these units is
+\(b'=b/\sigma\), and the least radius is \((1+o(1))b'/2\). Indeed each contributes \(m+o(1)\) on a
+small fraction of this separation. No disjoint remote concentration can realize \(p\), since the
+exterior has mass at most \(m-\eta+o(1)\). A ball mixing one core and the exterior at distance
+\(O(b')\) sees only \(o(1)\) extra mass by exhaustion. The capped slice bound at the least radius and
+\eqref{eq:6} imply \(n/2\le C+C|\log b'|\). The second bound in \eqref{eq:9} gives \(|\log b'|\le
+C(n+1)\). These rates can be fixed independently of sufficiently small \(\beta\).
+
+To obtain the width estimate let \(h=\nabla C-K*v\) in \(\sigma\) units, \(K(x)=-x/(2\pi|x|^2)\). The
+elliptic identity on this time slice gives \(\|\nabla h\|_2+\|h\|_{L^2(B_2(z))}\le C\) by
+Appendix~\ref{sec:A.2}, uniformly in \(z\). In \(b'\) units center the first peak at 0 and take the
+other to a unit vector \(e\) on a subsequence. Test \(\nabla v=v(K*v+h)+j\), in these further units,
+against the gradient of a smooth function supported in \(B_{1/3}\), equal to \(e\cdot y\) near 0. The
+density derivative and flux terms tend to zero. The symmetrized Newtonian term tends to \(m^2/(2\pi)\),
+because its kernel vanishes near each self-pair, is bounded elsewhere, and its far tail is \(O(1/R)\).
+Thus in \(\sigma\) units
+\[
+ c\le b'\int_{B_{b'/3}(z_1)}v|h|.
+\]
+The \(L^2\) norm of \(v\) there is \(O(1/\lambda'_1)\) with \(\lambda'_1=\lambda_1/\sigma\), by the
+small mass cover in \S~\ref{sec:2}. Cut off \(h\) in a unit neighborhood. Frequencies below
+\(1/\lambda'_1\) have sup norm at most \(C\sqrt{1+\log(1/\lambda'_1)}\) by Fourier Cauchy--Schwarz, and
+the rest have \(L^2\) norm at most \(C\lambda'_1\). Consequently \(\log(1/\lambda'_1)\ge c/(b')^2\).
+Interchanging the centers gives the same bound. This step retains the signal error. It is the term that
+must balance the force.
+
+For the deficit write \(\lambda=\lambda'_j\), \(V(s)=v(B_s(z_j))\) in \(\sigma\) units. If
+\(V(b'/8)<m\), set \(y(x)=m-V(\lambda^{1/2}e^{-x})\), \(0\le x\le L=\tfrac14\log(1/\lambda)\).
+Integrating \eqref{eq:A2} on this range gives for \(0\le X\le L\)
+\[
+ \int_0^X y(x)\,dx\le C y(X)+C\lambda^{1/4}.
+\]
+Indeed the signal error integrates to \(O(\lambda^{1/4})\). The sources beyond \(\lambda^{1/4}\) cost
+at most \(CM\lambda^{1/4}\). The rest of the transition and far terms cost at most
+\(C(V(\lambda^{1/4})-V(\lambda^{1/2}e^{-X}))\) by Fubini, and \(\lambda^{1/4}<b'/8\). If
+\(y(0)>2C\lambda^{1/4}\), its integral \(Y\) has \(Y'\ge Y/(2C)\) from 1 to \(L\), while \(Y(L)\le
+Cm+C\). Hence \(y(0)\le C\lambda^\alpha\) for fixed \(\alpha>0\) along the extraction. This proves
+\eqref{eq:16}, decreasing \(a\) if necessary. The sequential constants can be absorbed by weakening the
+exponent, since the lower exponential rate of \(1/b'\) came from the uniform capped estimate.
+
+For use at arbitrary good times a measurable choice of the two centers in \eqref{eq:16} is unnecessary.
+The estimates below use two uniquely specified nearby roots, one in each core, independent of the
+initial choice of profiles. Existence of the two exhaustive cores with the indicated bounds follows
+uniformly by applying the preceding extraction to any violating sequence.
+
+\Needspace{7\baselineskip}
+\section{Displacement on a unit interval without an action bound}\label{sec:5}
+
+\noindent\textbf{Claim.} On a time interval of length at most one with \(F\ge N\) throughout, one of
+the following holds, with uniform constants as \(N\to\infty\).
+
+\begin{enumerate}
+\item The integral of \(\sqrt D\) is at most \(C e^{-cN}\).
+\item There is a fixed disk of radius \(C e^{-cN}\) containing mass \(2m-o_N(1)\) or more at every time of the interval.
+\end{enumerate}
+
+For a localized density we allow the source bounds in \S~\ref{sec:6}. The second assertion concerns a
+disk in the exact region when the initial concentrations are separated from the cutoff collar as in
+\S~\ref{sec:6}.
+
+To prove the claim subdivide by the successive integer levels of \(F+Ct\), translating the time origin
+to the left endpoint. By \eqref{eq:6} this is nondecreasing and each piece \(I_n\) has action at most a
+constant. We may first work on compact regular intervals. Call times with \(D\le e^{\beta n}\) good. On
+the other times
+\begin{equation}\label{eq:17}
+ \int_{\mathrm{bad}}\sqrt D\le C e^{-\beta n/2},\qquad
+ |{\mathrm{bad}}|\le C e^{-\beta n}.
+\end{equation}
+Use the closure of the good times when interpolating. The spatial conclusions needed on it extend by
+continuity, using slightly enlarged disks. The exact-solution transport bound for a \emph{bounded}
+Lipschitz test \(f\) is
+\begin{equation}\label{eq:18}
+ |\langle f,v(t)-v(s)\rangle|
+ \le \sqrt{M}\|\nabla f\|_\infty\int_s^t\sqrt D .
+\end{equation}
+The localized version has the extra source term from \S~\ref{sec:6}. Approximate bounded tests by
+compact cutoffs and smooth mollification, using finite mass and the space-time flux bound. No ordinary
+pairing with an unbounded linear function on the plane is used. In particular a first moment is
+unnecessary.
+
+Fix a radius \(\rho\) between \(\exp(-\tfrac12 e^{an})\) and \(e^{-(B+2)n}\). Take a smooth radial
+cutoff equal to 1 up to 1 and zero past 2. At a good time define two roots \(Z\), one per core, by
+\[
+ \int \Phi_{\rho,Z}(x)v(x)\,dx=0,\quad
+ \Phi_{\rho,Z}(x)=(x-Z)\chi((x-Z)/\rho),\quad
+ A_{\rho,Z}=\int D_x\Phi_{\rho,Z}\,v .
+\]
+Each root lies within \(o(\rho)\) of its profile center. On a ball of radius \(\rho/4\) about that
+center the normalized map is a perturbation of \(z\mapsto z_j-z\) in \(C^1\), in \(\rho\) units, since
+the core is exhausted and the other peak is far. The root is unique there, and
+\(A=m\,\mathrm{Id}+o(1)\). The same argument gives intrinsic roots by requiring a disk of radius
+\(\rho/8\) around the root to contain at least \(m-\epsilon_0\), where \(0<\epsilon_0<\eta/10\) is
+sufficiently small. Any such disk must meet one of the two much smaller core disks, and hence lies at
+the correct root. This also gives their continuous unordered extension to the good closure.
+
+Here are the transport details for these roots. Write \(l(s,t)=\int_s^t(\sqrt D+1)\). If \(l\ll\rho\),
+testing \(\Phi\) and \(D_x\Phi\) in \eqref{eq:18} shows that roots match, with change at most \(Cl\) in
+the center and \(Cl/\rho\) in its matrix. For matching first use a cutoff equal to one in a small
+fraction of \(\rho\) about each core. It retains more than \(m-\eta/2\) for \(l\le c_1\rho\), so the
+corresponding other-time core is nearby. This gives the common inverse bound on the short segment
+between the roots. For \(l\ge c_1\rho\), each root at either time has a partner at distance at most
+\(C(l+\rho)\). Otherwise enlarging a core disk by \(C(l+\rho)\) and using a cutoff with gradient
+\(O(1/(C(l+\rho)))\) retains more than \(m-\eta/2\), impossible outside both other-time cores. For two
+points on each side the absence of isolated vertices gives a perfect matching. When a localized source
+is present this argument is used across bad gaps of exponentially small length, so its contribution is
+negligible. These facts imply the same \(Cl\) center bound for the matched pairs across gaps.
+
+On the interval from first to last good time, interpolate the matched centers and matrices linearly in
+the clock \(\int(\sqrt D+1)\) across open bad gaps. The segments between \(m\,\mathrm{Id}+o(1)\)
+matrices are uniformly invertible. One obtains absolutely continuous labels with
+\[
+ |Z'|+\rho |A'|\le C(1+\sqrt D).
+\]
+Indeed on good points at sufficiently small clock distance the matching is unique by the positive
+minimum separation for this fixed \(n\). One can first split at the finitely many gaps longer than that
+clock distance, follow the unique local matching on the remaining compact pieces, and interpolate
+across all gaps. Labels may be permuted at the long gaps. Only the sum of the two displacements is
+used.
+
+At almost every good time differentiation of the zero moment gives
+\[
+ Z'=A^{-1}\int\Phi_{\rho,Z}\,\partial_t v .
+\]
+The derivative identity on a closed set holds at its density points. On bad times both sides are
+bounded by \(C(1+\sqrt D)\) using the continuity equation for the right side. Replace \(\partial_t v\)
+by \(\tau q_t-\Delta q\), as follows from differentiating the \emph{parabolic} signal equation. In this
+calculation only, \(q\) always means the time derivative of the true signal before subtracting a
+time-dependent spatial mean, in the current units. The identity holds on the supports of the moving
+tests, including the interpolations in \S~\ref{sec:6}. Integrating between any two good times, the bad
+error is \(O(e^{-\beta n/2})\). The time derivative term after integration by parts costs at most
+\[
+ C\rho^2 e^{\beta n/2}
+     +C\rho\int_{I_n}(1+\sqrt D)^2.
+\]
+This uses \(\|\Phi\|_2\le C\rho^2\), \(\|\partial_t(A^{-1}\Phi)\|_2\le C\rho(1+\sqrt D)\) and the
+endpoint bound on \(q\). Use actual good endpoints and pass by continuity if necessary.
+
+For the Laplacian term average over dyadic \(\rho\) in the displayed range. There are \(J_n\ge c
+e^{an}\) radii. At a fixed time the sum of the two matrix-weighted Laplacians at one radius has \(L^1\)
+norm \(O(\rho)\) and \(L^\infty\) norm \(O(1/\rho)\). Thus the absolute cross inner product at two
+radii is at most \(C\min(\rho,\rho')/\max(\rho,\rho')\), irrespective of their centers. The averaged
+test has \(L^2\) norm at most \(C/\sqrt{J_n}\). It pairs with \(q\) at cost \(C/\sqrt{J_n}\) after time
+integration. All endpoint sums of centers agree up to \(O(e^{-(B+2)n})\) since each radius uses the
+same two exhaustive cores. We have proved that the two core midpoints at any two good times in \(I_n\)
+differ by at most \(C e^{-cn}\).
+
+Between successive nonempty pieces the intervening bad gaps cost the sum of \eqref{eq:17}. Comparing
+whole pair disks by \eqref{eq:18} bounds their center distance by a constant times the sum of their
+radii and the intervening transport, since \(2m\) is more than half the total. The resulting geometric
+series converges. At a bad time compare to the nearest good side in this order, enlarging the final
+disk by the square root of the total bad transport bound to lose only \(o_N(1)\) mass. If there were no
+good times, sum \eqref{eq:17}. This proves the claim. In particular the proof uses no bound on the
+number of energy levels or gaps.
+
+\Needspace{7\baselineskip}
+\section{Localization and a uniform transport bound}\label{sec:6}
+
+We give the details because a global action estimate in the presence of other clusters would be an
+extra hypothesis. Under \eqref{eq:1} we claim that for sufficiently late \(t<t'<T\) and bounded
+Lipschitz functions
+\begin{equation}\label{eq:19}
+        |\langle f,u(t')-u(t)\rangle|
+             \le C\operatorname{Lip}(f)\sqrt{t'-t}.
+\end{equation}
+
+\Needspace{6\baselineskip}
+\subsection{Localized equations}
+
+Use spatial units \(\ell\) and \(\ell^2\) time units. Suppose a disk with mass at most \(3m-\eta\) on
+each slice has a separating annulus of radius and thickness comparable to \(L\gg 1\) in these units. On
+a padded annulus suppose the small mass criterion holds on unit cylinders with some earlier time
+available. Constants may depend on fixed ratios of annular radii. Write \(U,W\) for the true fields in
+these units. Put
+\[
+ v=\zeta^4 U,\qquad C=\chi(W-a),\qquad
+ a(t)=\int W(x,t)\omega_L(x)\,dx.
+\]
+Use nested smooth disk cutoffs, one on the inner region, with \(\chi=1\) on a neighborhood of the
+support of \(\zeta\). Both transitions are inside the regular annulus, separated from its edges by a
+fixed fraction of \(L\). The nonnegative smooth unit-integral average \(\omega_L\) has scale \(L\) in
+the annulus. All derivatives of cutoffs of order \(j\) cost \(C_j L^{-j}\). With \(w=\zeta^4\), the
+equations are
+\begin{equation}\label{eq:20}
+ \begin{split}
+ v_t&=\operatorname{div}j+f_0,\qquad
+ f_0=-\nabla w\cdot(\nabla U-U\nabla W)-\operatorname{div}(U\nabla w),\\
+ \tau C_t&=\Delta C+v+g_0,\qquad
+ g_0=(\chi-w)U-2\nabla\chi\cdot\nabla W-(W-a)\Delta\chi-\tau\chi a'.
+ \end{split}
+\end{equation}
+In the inner disk \(q=C_t=W_t-a'\), so there one uses \(W_t\) in the moving tests of \S~\ref{sec:5},
+with the same estimates since \(|a'|\le C/L^2\).
+
+Here are uniform bounds for the cutoff terms. From weak \(L^2\), \(\int_{B_R}|\nabla W|\le CR\).
+Poincaré on doubled disks gives bounded mean oscillation, \(\|W-a\|_{L^2(B_{CL})}\le CL\) by the planar
+\(W^{1,1}\) Sobolev inequality, and \(|W-a|\le C(1+\log L)\) on the regular collar by telescoping means
+to unit scale. The signal equation tested against \(\omega_L\) gives the stated bound for \(a'\). Thus
+\(\|\nabla C\|_{2,\infty}\le C\), \(\|g_0\|_2\le C\). For \(h\le1\), \eqref{eq:3} holds for \(C\). For
+the last estimate in \eqref{eq:3}, commute \(\chi\) past \(\nabla P_h\) acting on \(\nabla W\). The
+kernel of the commutator is bounded by \(C L^{-1}G_{2h}^{\mathrm{heat}}\), where
+\(G_{2h}^{\mathrm{heat}}\) is the heat kernel. On a disk of radius \(O(L)\) its \(L^2\) cost is
+\(O(L^{-1/2}h^{-1/4})\), for example by the local \(L^{4/3}\) bound \(CL^{1/2}\) and Young at cost
+\(Ch^{-1/4}\), including Gaussian tails by annuli. Outside a larger disk use separation. The term
+\((W-a)\nabla\chi\) has bounded \(L^2\) norm before applying \(\nabla P_h\).
+
+On unit squares of the collar, the suprema \(U_\nu\) of \(U\) and its first two spatial derivatives,
+enlarged by a fixed buffer, sum to \(O(1)\) by the local linear density estimates of \S~\ref{sec:2}.
+Scales can be decreased by fixed factors to fit the available past. Taylor's inequality gives \(|\nabla
+U|\le C\sqrt{U U_\nu}\). Hence
+\[
+ \|f_0\|_1\le C/L,\quad \|f_0\|_2\le C,\qquad
+ \int |f_0|(1+|\log v|)\le C(1+\log L)/L .
+\]
+Indeed powers of \(\zeta\) absorb \(|\log\zeta|\), and on each square the logarithm of \(U/U_\nu\) is
+absorbed by its square root. The sum of \(U_\nu|\log U_\nu|\) is \(O(1+\log L)\) by the number of
+squares. Terms at zero are understood by limits.
+
+In \(E'\) the extra terms are \(\int f_0(1+\log v-C)+\int g_0q\). In \(E_r'\) the extra density term
+uses \(P_{r^2}(1+\log P_{r^2}v-C)\). The positive log is bounded by \(C+2|\log r|\) for \(r\le1\). For
+the negative part at a collar point \(x\) with \(v(x)>0\), a ball about \(x\) of radius
+\(c\min(r,v(x))\) has density at least \(v(x)/2\) by the collar Lipschitz bound. Its heat contribution
+at \(y\) gives a lower bound \(c v(x)^3\exp(-C|y-x|^2/r^2)\), adjusting constants for bounded \(v(x)\).
+After the second heat convolution the negative log costs at most \(C(1+|\log v(x)|)\). The difference
+\(C-P_{r^2}C\) has \(L^2\) norm \(O(r)\) by \eqref{eq:3}. These estimates justify the derivatives, by
+truncation at zero, and give \eqref{eq:6} for \(r\le1\), with uniform constants. In \eqref{eq:8} use
+\(g=\tau q-g_0\). Transport \eqref{eq:18} has an extra \(C\|f\|_\infty |t-s|/L\) here. In
+\S~\ref{sec:5} the core disks necessarily lie beyond the regular collar towards the interior, with a
+buffer of order \(L\) from either transition, since \(v\) is bounded on the padded collar.
+Interpolations on bad gaps stay in the exact region by their exponentially small length in the
+transport clock.
+
+We also use \eqref{eq:20} on a \emph{fixed physical disk} with a collar regular up to \(T\). In this
+case the source norms, \(|a'|\), and all collar bounds just used are bounded in physical units, with
+constants depending on the disk. For small \(r\), \eqref{eq:6}, \eqref{eq:10}--\eqref{eq:12} hold, and
+\(|E_r'|\le C(1+\sqrt D)/r\). In units \(r\) the \(L^2\) norm of the signal source is \(O(r)\) and the
+density source has \(L^1\) norm \(O(r^2)\). Formula \eqref{eq:4} for the cutoff signal has an
+additional \(g_0\) integrand. At a fixed positive smoothing age its contribution vanishes in these
+units for bounded heat histories. In the inner disk we can always use the true equation and the
+original \eqref{eq:3}.
+
+\Needspace{6\baselineskip}
+\subsection{From the local estimate to the transport bound}
+
+Fix \(t_0\) late, and put \(R=\kappa d(t_0)/4\), reducing \(\kappa\) to at most one. On
+\([t_0,t_0+h]\), \(h\le c_* R^2\), each \(2R\)-disk obeys \eqref{eq:1} if \(c_*\) is small. We first
+arrange collars. Tile by squares of side \(R/100\). Mark squares whose concentric disk of radius
+\(R/20\) initially has mass above a small constant \(\epsilon\), chosen well inside the regularity
+threshold. There are at most \(C M/\epsilon\) by finite overlap. For each marked square choose in radii
+\(R/4\) to \(R\) an annulus with padded thickness \(c_\epsilon R\) of initial mass below \(\epsilon\).
+This is possible by taking more than \(M/\epsilon\) disjoint candidates. A smooth upper cutoff
+supported there, and the corresponding cutoffs over unmarked squares supported in their initial disks,
+give an exit test. Keep the masses on the smaller padded sets below \(2\epsilon\) until first exit. All
+tests have Lipschitz constant at most \(C_\epsilon/R\). Their simultaneous validity holds initially and
+on a short interval by continuity in \(L^1\) on regular strips.
+
+On each time slab \([t_0+\ell^2,t_0+2\ell^2]\) before exit, take units \(\ell\), with \(\ell\le\sqrt
+h\). Collars and unmarked regions are regular in these units by the earlier half-slab. The preceding
+localization applies at each marked square with \(L\) comparable to \(R/\ell\), sufficiently large by
+the choice of \(c_*\). Use \eqref{eq:10} at a fixed radius slightly below 1 if necessary, or rescale by
+a further fixed factor, so the required regular past is available on the slab. Only a uniform lower
+bound for \(F_1\) is needed, and the backward exponential argument works for any fixed positive past
+length.
+
+Split each marked disk's slab at the first crossing of a fixed large level of \(F_1+Ct\) in slab units.
+Before the crossing, \eqref{eq:6}, \eqref{eq:10} bound its integrated action by a constant. After it,
+\S~\ref{sec:5} either gives bounded \(\int\sqrt D\), or a fixed small disk carrying at least
+\(2m-\eta/2\) throughout. Choose the level large enough for this conclusion. In the latter case every
+disk disjoint from it in the inner region has mass at most \(m-\eta/2\). Thus outside a fixed
+enlargement, after elapsed slab time \(s\) from the split, cylinders of radius \(c\sqrt{s}\) are
+subcritical. The constant \(c\) is chosen to stay in the inner region when estimating on the marked
+square. This uses true density there and the total bound on \(v\).
+
+Split the slab at the finitely many crossing times of all marked disks, in increasing order. On each
+resulting interval one can flatten a Lipschitz test on fixed unit neighborhoods of all the exceptional
+disks, changing it by at most \(C\operatorname{Lip}(f)\) in slab units with Lipschitz constant still at
+most \(C\operatorname{Lip}(f)\). For example group overlapping doubled neighborhoods into components,
+take a constant value from each component on the original neighborhoods, and use the Lipschitz
+extension theorem on their union and the complement of a larger neighborhood. Distinct groups have a
+fixed buffer and diameters bounded by the finite count.
+
+For the flattened test the integral of \(|J|\) on its gradient support over the slab is bounded in slab
+units. On pieces with a bound for \(\int\sqrt D\) this is Cauchy--Schwarz in space. On subcritical
+pieces cover by cylinders of radii \(c\sqrt{s}\) at elapsed time \(s\) from the relevant split, using
+fixed smaller inner cylinders. The local \(L^1\)-to-derivative estimate for the linear density equation
+with regular drift gives
+\[
+ \int_{\mathrm{covered}} |\nabla U(s)|\le C s^{-3/2}
+        \int_{s-c^2s}^s\int U\le CM/\sqrt s .
+\]
+This follows by summing the scaled unit estimates with bounded overlap. The drift term has the same
+bound. Unmarked squares use a unit cover and the earlier half-slab, so their total cost is also
+bounded, even on the infinite grid. Flattening errors at endpoints cost at most
+\(CM\operatorname{Lip}(f)\) per interval. Returning to physical units, each slab thus costs
+\(C\ell\operatorname{Lip}(f)\). The geometric sum down to \(t_0\) is \(C\sqrt h\operatorname{Lip}(f)\).
+All constants here are independent of \(c_*\) once it is sufficiently small. Decrease it further so no
+exit test can change by \(\epsilon\). This proves the estimate up to \(t_0+h\). For arbitrary \(t'<T\),
+concatenate intervals of length the resulting fixed fraction of \(T-t\), stopping at \(t'\). Their
+square roots have sum at most \(C\sqrt{t'-t}\) by geometric decay. This proves \eqref{eq:19}.
+
+\Needspace{7\baselineskip}
+\section{Terminal and parabolic limits}\label{sec:7}
+
+By \eqref{eq:19} there is a unique narrow terminal measure of full mass. Use cutoffs at infinity
+compared with one regular slice. Appendix~\ref{sec:A.1} regularity gives a finite nonempty atom set
+\(S\) and smooth convergence off it, including small mass uniformly in the far field. The remainder
+\(u_*\) has positive mass by \eqref{eq:14} on a regular disk. The same bound \eqref{eq:19} gives
+continuous vague subsequential limits on any shrinking space-time scale on compact time intervals,
+including terminal slices when present. A test of gradient \(O(1/R)\) shows the mass seen at finite
+distance is constant in time, even though the whole rescaled family need not be tight. The limit family
+is uniformly tight on compact intervals. For a fixed physical cutoff the same conclusions follow by
+testing the original measure with the product cutoff. In a moving rescaling about a terminal point the
+cutoff is identically one locally.
+
+At scale \(d_i\to0\) about \((a,T)\), \(a\in S\), the last slice is \(M_a\delta_0\), where \(M_a\) is
+the mass there. Every strictly negative slice is purely atomic by \S~\ref{sec:3}. We prove that the
+points cannot move. The following argument also applies to a shrinking rescaling ending at a regular
+time with point-mass limiting last slice if each interior atom is locally strictly below \(3m\) with a
+uniform neighborhood bound. The assertion of stationarity uses the signal equation and is stronger than
+measure continuity.
+
+Consider a small compact time interval on which an atom is isolated in a disk with a regular collar,
+and the disk has mass at most \(3m-\eta'\). Such neighborhoods exist on intervals of constant count by
+\eqref{eq:1}, decreasing the radius and the time interval. In this rescaled picture the collar has
+smooth bounds by compactness and the equation \eqref{eq:3}. Apply \eqref{eq:20} and \eqref{eq:6} with a
+fixed small radius. The interval may be shortened or split into finitely many pieces. At an interior
+time where \(F\) is bounded above along the sequence, the action from an earlier interior time to this
+time is bounded by \eqref{eq:6}, \eqref{eq:10}. On any such strip the point is stationary. In detail
+the local mass is constant by testing the density equation with a cutoff across the empty collar, where
+\(u,\nabla u\) tend to zero. Its coordinates belong to \(W^{1,2}\) by the action estimate. In the limit
+\begin{equation}\label{eq:21}
+                     \partial_s\nu=\tau\partial_s q-\Delta q
+\end{equation}
+with \(q\) locally in \(L^2\) the weak limit of the true rescaled signal derivatives. Testing with
+\(\zeta(s)e\cdot(y-p(s))\chi((y-p(s))/\epsilon)\) about the path \(p\) gives \(p'=0\). The spatial
+Laplacian is bounded in \(L^2\) and supported on shrinking tubes, and the time derivative tends to zero
+in \(L^2\), as in \S~\ref{sec:16}.
+
+On any compact interval where \(F\to+\infty\) uniformly, \S~\ref{sec:5} instead gives a fixed point
+carrying at least \(2m\) throughout the limit or vanishing transport (including a vanishing source
+integral over bad times). In the former case the isolated point must be that fixed point. For the
+dichotomy, extract the nondecreasing \(F+Cs\) at rational times in the extended reals. Bounded values
+form an initial segment, and infinite values a final segment. Apply the two arguments on interior
+compact subintervals and use continuity at the cut. This proves stationarity.
+
+The maximal count is attained, since every atom costs a uniform positive amount. The set where it is
+attained is open by continuity and separation. On each component the tuple and masses are constant, and
+hence there is no interior endpoint. Continuity at the last slice forces one fixed point. In particular
+for \emph{every} sequence at parabolic scale,
+\begin{equation}\label{eq:22}
+ d_i^2 u(a+d_i y,T+d_i^2s)\,dy\ \longrightarrow\ M_a\delta_0
+                         \quad (-\infty<s\le0),\qquad M_a\le3m-\eta .
+\end{equation}
+The bound follows by testing a small ball at \(s=-1\). For the remaining work localize once on a fixed
+disk at \(a\) by \eqref{eq:20}, with total mass less than \(3m-\eta/2\) for all late times. This is
+possible by \eqref{eq:22} and the narrow trace. The regular collar excludes shrinking concentrations
+except in the exact interior.
+
+\Needspace{7\baselineskip}
+\section{The scale enclosing \texorpdfstring{\(12\pi\)}{12 pi}}\label{sec:8}
+
+Continue at one terminal point. Write \(v\) for its fixed cutoff density, \(D\) for its localized
+action. If \(M_a<2m\), small balls have a fixed gap below \(2m\). By \eqref{eq:11} on scales a small
+multiple of \(d\), and \eqref{eq:13} or Appendix~\ref{sec:A.3} at a bounded-action slice of
+\eqref{eq:22}, \(M_a=m\). Section~\ref{sec:11} treats the resulting simple point.
+
+Suppose \(M_a\ge 2m\). Let \(b(t)\) be the minimum radius enclosing \(p=3m/2\) in the localized
+density, with a realizing center \(X(t)\). This radius is positive, continuous and tends to zero.
+Indeed at a positive radius the supremum over centers is attained, and it increases strictly near level
+\(p\) by positivity in the exact region. Realizing centers tend to \(a\). By \eqref{eq:22}
+\begin{equation}\label{eq:23}
+                      b(t)/d(t)\longrightarrow0 .
+\end{equation}
+Here \(b\) denotes a radius, whereas in \S~\ref{sec:4} it denoted the distance of the two extracted centers.
+
+\noindent\textbf{Claim.} For any \(t_i\uparrow T\), in \(b_i=b(t_i)\) units about \(X(t_i)\) the zero
+slice tends along a subsequence to two atoms of mass \(m\) at distance 2. This assertion does not yet
+assume \(M_a=2m\).
+
+By \eqref{eq:11}--\eqref{eq:13} the limiting zero slice has total mass \(2m\). Indeed the closed unit
+disk has mass at least \(p\), and the whole localized density has mass less than \(3m\). Each atom is
+quantized by the short backward action bound, and open unit disks have mass at most \(p\). The issue is
+a possible diffuse part. The limits extend to every bounded interval of positive and negative time by
+\eqref{eq:19}, \eqref{eq:23}, with mass exactly \(2m\) throughout. We rule out the diffuse part by
+comparing two estimates for future slices.
+
+\Needspace{6\baselineskip}
+\subsection{A lower bound away from the pair}
+
+Suppose the diffuse part is nonzero. For a large number \(H\) fixed first, and all sufficiently large
+\(i\), the mass in \(B_{K\sqrt{1+s}}(0)\) in \(b_i\) coordinates at \(0\le s\le 2H\) is at least
+\(2m-\epsilon\), with \(K\) independent of \(H\). This follows by a ball cutoff in \eqref{eq:19} from
+the zero slice. For every fixed such \(H\), any fixed larger compact set has mass at most
+\(2m+o_i(1)\), uniformly in that time range. These statements concern the mass seen in the rescaling.
+They require no rate in \(i\).
+
+Choose \(\epsilon\) well below the small regularity threshold. By the path construction in
+\S~\ref{sec:3}, move a positive bump from a diffuse support disk to a disk far outside the above region
+in a short fixed time. Then follow
+\(z(s)=K'\sqrt{1+s}\,e\), \(a(s)=c_1\sqrt{1+s}\)
+with \(K'\gg K\) and \(c_1>0\) small. Backward cylinders along this path of radii comparable to
+\(a(s)\) have uniformly small mass on each slice by the two mass estimates. The finite starting portion
+can use earlier negative times and continuity. Thus the drift there costs \(C/\sqrt{1+s}\). Equation
+\eqref{eq:14} gives at every \(H\le s\le2H\)
+\begin{equation}\label{eq:24}
+                 v_i(s)(B_{a(s)}(z(s)))\ge c(1+H)^{-C},
+\end{equation}
+where \(v_i\) is the rescaled density. The constants do not depend on the chosen \(H\). For \(i\) large
+all these regions lie inside the exact disk.
+
+\Needspace{6\baselineskip}
+\subsection{Coarse energy at the initial slice}
+
+Put \(R=\sqrt H b_i\). For large fixed \(H\) followed by large \(i\) one has
+\begin{equation}\label{eq:25}
+                        F_R(t_i)\ge c\log H-C.
+\end{equation}
+We justify the lower bound including possible mass escaping the \(b_i\) coordinates. For fixed
+\(q_0\to\infty\) taken after the \(i\)-limit, the derivative \eqref{eq:7} at \(r=q_0 b_i\) has lower
+limit at least
+\[
+                \frac{(2m)^2}{4\pi}-2(3m)=2m .
+\]
+More precisely this is a lower bound for \(\liminf_{q_0\to\infty}\liminf_i\). Otherwise choose a
+violating sequence of fixed \(q_0\)'s and then \(i\) sufficiently large at each, so \(r\to0\),
+\(r=o(d_i)\), and the slice in \(r\) units tends to \(2m\delta_0\). This diagonal choice is possible by
+the total mass \(2m\) in the \(b_i\) limit. By \eqref{eq:19}, positivity and the stationarity proof of
+\S~\ref{sec:7}, all strictly negative slices in the new units have that same limit. The local bound
+below \(3m\) holds here on a fixed physical disk.
+
+At each such fixed age, including zero, write the rescaled density as mass in a small ball and the
+rest. Away from the origin on compact annuli the density tends smoothly to zero, using the pure
+limiting measures on earlier strips. At centers escaping to infinity in these units its sup norm tends
+to zero too. In fact for every fixed \(L\) a backward cylinder of radius \(2L\) there misses the
+central \(2m-o(1)\) on all its slices, hence has mass at most \(m-\eta/4\) for large \(i\). Apply
+\S~\ref{sec:3}, then let \(L\) increase. Where the cylinder is near or beyond the physical cutoff, use
+the fixed regular collar or the zero density. This argument is uniform along sequences of escaping
+centers. Thus the exterior part has vanishing \(L^2\) norm outside each fixed small ball. With heat
+smoothing at age \(1/2\) we obtain strong global \(L^2\) convergence to \(2m G_{1/2}^{\mathrm{heat}}\),
+by translation continuity in the small ball. The same holds with derivatives at any fixed positive
+smoothing age.
+
+In these units the signal contribution \(\Delta P_{1/2}C\) tends in \(L^2\) to
+\(-2mG_{1/2}^{\mathrm{heat}}\). Indeed the forced integral over heat ages \([0,L]\) tends to
+\(2m(G_{1/2+L}^{\mathrm{heat}}-G_{1/2}^{\mathrm{heat}})\) by the preceding paragraph and the mass
+bound, the fixed cutoff source has vanishing scaled \(L^2\) norm, and the homogeneous term costs
+\(C/\sqrt L\) by \eqref{eq:3}. This proves cancellation of the last term in \eqref{eq:7}. We used only
+\(r^2 I(P_{r^2}v)\le\int v<3m\) for the Fisher term. Since
+\(\|G_{1/2}^{\mathrm{heat}}\|_2^2=1/(4\pi)\), the derivative bound follows. Integrate \eqref{eq:7} in
+\(dq_0/q_0\) from 1 to \(\sqrt H\), using its uniform bound, Fatou for each fixed \(H\), and
+\eqref{eq:10} at \(b_i\). This proves \eqref{eq:25}, with a slight decrease of \(c\).
+
+\Needspace{6\baselineskip}
+\subsection{A future slice with two extremely small deficits}
+
+In \(R\) units the time interval \([H,2H]\) of the \(b_i\) coordinates becomes \([1,2]\). Write
+\(A(s)\) for the integrated scaled action from 0 to \(s\) in these new units. By \eqref{eq:6},
+\(F_R(s)\ge c\log H+c_2 A(s)-C\). On \([1,2]\) there exists a slice with \(D_{\mathrm{scaled}}\le
+\exp(\beta\lfloor F_R\rfloor)\), since
+\[
+ \int_1^2 D_{\mathrm{scaled}}\exp(-\beta\lfloor F_R\rfloor)\,ds
+       \le C H^{-\beta c}\int_0^\infty e^{-\beta c_2 x}\,dx<1
+\]
+for large \(H\). Apply \eqref{eq:16} there. The two disks together have mass at least
+\(2m-C\exp(-cH^\gamma)\) for some \(\gamma>0\), and their diameter in \(R\) units tends to zero. They
+must meet the main region in the proof of \eqref{eq:24} since the entire localized mass is strictly
+less than \(3m\). Hence they miss the exterior test disk. Their union with that disk has mass more than
+\(2m+c(1+H)^{-C}/2\), impossible on a fixed compact in the \(b_i\) coordinates for this \(H\) and all
+sufficiently large \(i\). Equivalently one can take \(H\to\infty\) and choose the compact upper error
+less than \(e^{-H}\) at each stage. This contradicts the diffuse hypothesis.
+
+We have proved the claim. The two atom sites lie in the closed unit ball. A smaller radius could
+capture \(p\) if their distance were less than 2. Consequently their midpoint is zero, and all possible
+realizing centers differ by \(o(b_i)\). This conclusion holds for arbitrary prescribed slices.
+
+\Needspace{7\baselineskip}
+\section{Motion of the pair at and above its own scale}\label{sec:9}
+
+For every fixed \(H<\infty\),
+\begin{equation}\label{eq:26}
+ \sup_{|s-t|\le H b(t)^2}
+ \left(\left|\frac{b(s)}{b(t)}-1\right|
+       +\frac{|X(s)-X(t)|}{b(t)}\right)\to0.
+\end{equation}
+Indeed start with a small fixed interval in \(b(t)\) units. The two separated disks retain more than
+\(3m/4\) each by \eqref{eq:19}, also using \eqref{eq:11}. The minimum radius is bounded above and below
+in those units. For the lower bound, otherwise \S~\ref{sec:8} on the offending slice places almost
+\(2m\) in a vanishing ball, inconsistent with the two retained masses and total \(2m\) in the limiting
+family. Indeed an escaping new pair would cost at least \(2m+2(3m/4)-o(1)\) with the two retained
+disks, whose closures are disjoint. This exceeds the localized cap. At a bounded center the new double
+atom and at least one retained disk exceed the visible total \(2m\). Only the limiting family is tight
+on compact time intervals. Applying \S~\ref{sec:8} at each chosen time yields two atoms throughout the
+short interval. The action bound \eqref{eq:11} and \eqref{eq:21} fix both of them. Their separation and
+midpoint determine \(b\) and \(X\). Iterating a fixed number of times proves \eqref{eq:26}, including
+stationarity of the unordered two points on each fixed interval in these units. The time intervals fit
+by \eqref{eq:23}.
+
+We will also use the following wider-scale consequence. For \(r_i\to0\), \(b(t_i)=o(r_i)\), over any
+fixed backward length \(H r_i^2\),
+\begin{equation}\label{eq:27}
+       \sup_s b(s)=o(r_i),\qquad
+       \sup_s |X(s)-X(t_i)|=o(r_i).
+\end{equation}
+All times in this assertion are late. The same conclusion holds on forward intervals when available
+with all times still below \(T\). To prove the first assertion use a crossing from \(\epsilon r_i\) to
+\(\epsilon r_i/2\), or the reverse, and \eqref{eq:26} with \(H\) enlarged by \(4/\epsilon^2\). For the
+second, the compactness from \eqref{eq:19} gives a continuous limiting family. The \(2m-o(1)\) disks at
+each time cannot escape the new coordinates, by the large cutoff transport from time \(t_i\) and the
+localized total below \(3m\). The resulting atom of mass at least \(2m\) is unique and has a continuous
+path. On intervals of bounded action it is fixed even if the limit includes a diffuse part. Here are
+details for that qualification.
+
+On such a strip the continuity equation has a limiting flux with finite squared speed relative to
+\(\nu_s\,ds\), by Cauchy--Schwarz and weak compactness, or the dual supremum formula for the action.
+The atom path \(p\) belongs to \(W^{1,2}\). Indeed to move distance \(l\) its old \(l/3\)-disk must
+lose a fixed positive mass, since two such masses cannot coexist. Testing a tent of height \(l/3\)
+gives \(l\le C\int\sqrt D\) in the limit, using a weak \(L^2\) limit of the speeds and slightly
+enlarged disks. Its mass is exactly \(2m\) almost everywhere by \eqref{eq:8} and Fatou. Apply
+\eqref{eq:21} with the moving tests of \S~\ref{sec:7}. The diffuse part in
+\(-\int\partial_s\phi\,d\nu_s\,ds\) tends to zero by dominated convergence, since the test is supported
+in shrinking tubes and \(|\partial_s\phi|\le C(1+|p'|)\). Other mass outside the distinguished atom has
+no contribution either. Thus \(p'=0\). On intervals where the energy defect diverges uniformly,
+\S~\ref{sec:5} fixes the same unique atom or gives vanishing transport. Splitting by the monotone clock
+as in \S~\ref{sec:7} proves \eqref{eq:27}. For the fixed physical localization the source terms on
+bounded rescaled strips tend to zero. This proof also works on one-sided intervals by continuity at
+their endpoints.
+
+\Needspace{7\baselineskip}
+\section{No excess at a double endpoint}\label{sec:10}
+
+This is where a sum of small annular errors would be insufficient. We instead transfer a fixed positive
+excess inward and average the cost of modifying the test near the two peaks.
+
+Suppose \(M_a>2m\). Choose \(0<\delta<M_a-2m\), small as specified below. For any \(R_i\downarrow0\)
+take \(t_i\) to be the first late time when some closed disk of radius \(R_i\) has mass \(2m+\delta\)
+in \(v\). These times exist by the trace and tend to \(T\) by regularity on compact strips. Before and
+at this time every such disk has mass at most \(2m+\delta\). A realizing center tends to \(a\). In
+\(R_i\) units about this center any zero-slice limit has mass at least \(2m+\delta\) on the closed unit
+disk. Every finite earlier slice has the same total mass in the limit by \eqref{eq:19}.
+
+We must have \(b(t_i)=o(R_i)\). In fact \(b(t_i)\le R_i\) and comparability contradicts the total
+\(2m\) in \S~\ref{sec:8}. The center \(X(t_i)\) is within \(2R_i\) of the realizing center for large
+\(i\) by the localized total bound. Use \(R_i\) units about \(X(t_i)\) with time zero at \(t_i\). By
+\eqref{eq:27} the pair stays at zero in these units on every compact backward interval. The limiting
+measures have at least \(2m\) there. Off zero there is smooth convergence, including up to time zero,
+since on each backward cylinder missing that point the remaining mass is at most \(m-\eta/4\) for large
+\(i\), and \S~\ref{sec:3} applies. In particular exterior density cannot hide in another atom.
+
+\Needspace{6\baselineskip}
+\subsection{Inward drift on the intervening annuli}
+
+On \([-1,0]\) in the new units write \(b(s),X(s)\) for the normalized functions. They tend uniformly to
+zero. Denote the actual signal by \(W\). For any sufficiently small prescribed \(\epsilon>0\), one can
+fix \(\delta>0\) small, \(K\) large and \(r_0>0\) small so that, for all large \(i\),
+\begin{equation}\label{eq:28}
+ \left|\,|y-X(s)|\nabla W(y,s)
+          +8\frac{y-X(s)}{|y-X(s)|}\right|\le\epsilon
+ \quad(K b(s)\le |y-X(s)|\le 4r_0).
+\end{equation}
+To verify the order of choices, otherwise use \(\delta_j\downarrow0,\ K_j\to\infty,\
+r_{0j}\downarrow0\) and offending slices in sufficiently late first-crossing sequences. In units of an
+offending radius, \eqref{eq:27} keeps the pair centered at zero for every fixed past time and
+\eqref{eq:26}, \S~\ref{sec:8} supply at least \(2m\) there. At most \(2m+\delta_j\) lies on each fixed
+compact set, by first crossing. The limiting source at every fixed past age is thus \(2m\delta_0\).
+Formula \eqref{eq:4} and regularity off zero give the limiting gradient \(-8y/|y|^2\) on the unit
+annulus, a contradiction. Fix the field tolerance \emph{once} before choosing the excess. Choose
+\(\delta,K_0,r_0\) for this tolerance. After \(\delta\) is fixed one may narrow the annulus at the same
+tolerance only. Use \(K\ge2K_0\) for the separate smoothing bound below and decrease \(r_0\) if needed.
+There is no inference of arbitrary field accuracy at a fixed positive excess.
+
+We describe a smooth radius adapted to the possibly irregular center. One may choose \(X(s)\)
+measurably, for instance by nested compact boxes selecting a realizing center. Take a nonnegative
+smooth kernel \(\theta\) of integral one supported in \((1,2)\) and put
+\[
+                Z(r,s)=\int\theta(h) X(s-r^2h)\,dh .
+\]
+For \(K b(s)\le r\le 3r_0\) we have
+\begin{equation}\label{eq:29}
+ |Z-X|\le\epsilon r,\qquad
+ |Z_r|+r|Z_{rr}|+r|Z_s|\le\epsilon .
+\end{equation}
+Indeed \eqref{eq:27} gives the required oscillation on the past interval of length \(2r^2\) by the same
+diagonal choice, with an arbitrarily small tolerance. Differentiate the rescaled convolution kernel and
+subtract \(X(s)\) in each derivative. These assertions use the pair on the original solution for the
+slightly earlier times, with \eqref{eq:27} valid there. Taking the lower bound \(K\) still larger
+permits using \eqref{eq:28} at radii within a factor two of those in \eqref{eq:29}.
+
+The disks \(B_r(Z(r,s))\) are strictly nested in this range. Define \(\rho(y,s)\) in their swept region
+by \(|y-Z(\rho,s)|=\rho\). Implicit differentiation, with \(e=(y-Z)/\rho\), gives
+\(\nabla\rho=e/(1+e\cdot Z_r)\), \(\rho_s=-e\cdot Z_s/(1+e\cdot Z_r)\), and
+\[
+ |\nabla\rho|^2=1+O(\epsilon),\qquad
+ \rho\Delta\rho=1+O(\epsilon),\qquad |\rho\rho_s|\le C\epsilon.
+\]
+For example, differentiating the squared distance twice gives
+\[
+\rho(1+e\cdot Z_r)\Delta\rho
+=2-2Z_r\cdot\nabla\rho+(|Z_r|^2-1-\rho e\cdot Z_{rr})|\nabla\rho|^2 .
+\]
+It follows that for \(\mathcal L=\partial_s+\Delta+\nabla W\cdot\nabla\)
+\[
+                 \mathcal L\rho^4=(-16+O(\epsilon))\rho^2 .
+\]
+Choose \(\epsilon\) so the right side is at most \(-12\rho^2\).
+
+\Needspace{6\baselineskip}
+\subsection{The moving test and averaging in its end time}
+
+Choose an absolutely continuous \(\ell(s)\) between \(2Kb(s)\) and \(8Kb(s)\) with \(|(\ell^2)'|\le
+C_K\). To see this, use a grid with successive time steps \(b(s_j)^2\), interpolating \(16K^2
+b(s_j)^2\) linearly. On a final partial step one may keep the value constant. Each step has relative
+oscillation \(o(1)\) by \eqref{eq:26}, and the grid on each regular compact interval is finite. Use
+slightly enlarged time intervals at the left if needed.
+
+Fix a starting time \(s_0\) and choose an end time \(t>s_0\) from a fixed compact interval
+\(I\subset(s_0,0)\). With a fixed large \(L\) set
+\[
+                  R(s)^2=L^2 b(t)^2+(t-s),\quad s_0\le s\le t .
+\]
+We will keep \(R\le r_0\). For large \(i\), \(2\ell(s)<R(s)/2\) uniformly. For \(t-s\le L b(s)^2\),
+\eqref{eq:26} gives \(b(t)\ge b(s)/2\). Otherwise \(R\ge\sqrt L b(s)\). We choose \(L\) after \(K\),
+then \(i\).
+
+Let \(\chi_0\) be smooth, nonnegative, at most one, zero up to 1 and one past 2. Set
+\[
+ H(y,s)=\rho^4\chi_0(\rho/\ell(s)),\qquad
+ \Psi(y,s)=(1-H(y,s)/R(s)^4)_+^3 .
+\]
+Extend \(\Psi\) by one inside the innermost disk and by zero outside the outer disk. Only values of
+\(\rho\) in the swept range are needed. Where \(\rho\ge 2\ell\) and \(\rho\le R\),
+\[
+ \mathcal L(H/R^4)\le(-12\rho^2+2\rho^4/R^2)/R^4\le0 .
+\]
+Composition with the decreasing convex cubic cutoff gives \(\mathcal L\Psi\ge0\). On the transition
+\(\ell\le\rho\le2\ell\), \eqref{eq:28}, \eqref{eq:29} and \(|\ell\ell'|\le C_K\) give \(\mathcal
+L\Psi\ge-C_K b(s)^2/R^4\). The function is \(C^2\) in space and absolutely continuous in time. All
+supports lie in the unmodified region. Therefore
+\begin{equation}\label{eq:30}
+ \int\Psi(t)v_i(t)\ \ge\ \int\Psi(s_0)v_i(s_0)
+   - C_K M\int_{s_0}^t\frac{b(s)^2\,ds}{(L^2 b(t)^2+t-s)^2}.
+\end{equation}
+Here \(v_i\) is density in \(R_i\) units. For each fixed \(s\), integrate the error kernel in \(t\in
+I,\ t\ge s\). On \(0\le t-s\le L b(s)^2\), the lower bound on \(b(t)\) gives cost at most \(16/L^3\).
+On the rest, integrating \(b(s)^2/(t-s)^2\) costs at most \(1/L\). Fubini bounds the average error on
+\(I\) by \(C_K M(1/L+16/L^3)/|I|\). This estimate tolerates arbitrary ratios between the smallest and
+largest pair radii during the interval.
+
+\Needspace{6\baselineskip}
+\subsection{Why the initial test sees a fixed excess}
+
+Take \(s_0=-h\), \(I=[-h/2,-h/4]\) with \(0<h\ll r_0^2\), so \(R\le r_0\) eventually. The limiting zero
+slice has mass at least \(2m+\delta\) in a fixed compact set. If it is all at zero, continuity provides
+an excess in a small disk at an earlier time. More precisely, if there is no exterior density at any
+earlier time, constant total mass puts this entire mass at zero throughout. In every other case the
+exterior density is positive on every compact annulus at each time strictly after some earlier time of
+positivity. This follows by \eqref{eq:14} on paths avoiding zero, or the strong parabolic maximum
+principle there. Positivity first detected at time zero is also present a little earlier by smooth
+convergence. Choose \(h\) sufficiently small in either case.
+
+At \(s_0\) the point at zero contributes at least \(2m\) in the limit, since the test tends to one
+there. If exterior density is present, an annulus inside \(|y|<\sqrt{h/2}/4\) contributes a fixed
+positive amount uniformly for \(t\in I\). Indeed \(Z(r,s_0)\to0\) uniformly on the relevant radii and
+the test is bounded below there. Equivalently one may first count the \(2m-o(1)\) core disks and then
+this disjoint annulus. In the pure case count the larger atom with a sufficiently small fixed disk.
+Thus
+\(\int\Psi(s_0)v_i(s_0)\ge2m+\gamma\)
+for some \(\gamma>0\) independent of fixed large \(L\), for sufficiently large \(i=i(L)\) and every \(t\in I\).
+
+At the ending time the support is in a disk of radius \(2L b(t)\) about \(X(t)\). By \S~\ref{sec:8} it
+contains at most \(2m+o_i(1)\) for fixed \(L\), uniformly in \(t\in I\) by the prescribed-sequence
+formulation. Average \eqref{eq:30}, choosing \(L\) large enough to cost less than \(\gamma/2\) and then
+\(i\) large. This is a contradiction. It proves
+\[
+                              M_a=2m .
+\]
+
+\Needspace{7\baselineskip}
+\section{The profiles on the specified slices}\label{sec:11}
+
+At a simple endpoint \eqref{eq:22} and \eqref{eq:11} give bounded action on any compact negative time
+strip in parabolic coordinates, by covering it with finitely many short intervals. In the double case
+use \(b(t_i)\) units, \eqref{eq:26} and the same finite covering with \eqref{eq:11}. The limiting
+measure throughout every fixed compact time strip about the specified slice is now two fixed separated
+atoms of mass \(m\). The smooth convergence off the points and \eqref{eq:4} identify the field there as
+the sum of the static pole fields. In these coordinates arbitrary fixed lengths of earlier history are
+available by \eqref{eq:23}, \eqref{eq:26}. No restriction on the heat relaxation parameter was used.
+
+Here are details of the energy step from Appendix~\ref{sec:A.4} as applied to these two poles. On a
+disk isolating one point take a smooth cutoff equal to one on a smaller disk, with transition in a
+regular annulus. Subtract a single constant from the true signal on the whole time strip by fixing its
+value at a regular point. The field converges there, and \(C_t=(\Delta C+v)/\tau\to0\) smoothly off the
+poles, so the limiting gauges at both endpoint times coincide. Choose one surrounding slice on either
+side of the specified interval with bounded scaled action density. On an inner disk \(B\), write
+\(N=-(2\pi)^{-1}\int_B\log|x-y|\,v(y)\,dy\) and \(H=C-N\). The other pole is outside \(B\). The two
+functions \(H\) at the selected times have a common uniform limit on smaller disks by interior
+\(W^{2,2}\), \(\Delta H=\tau C_t\), and convergence off the point. The same control up to the chosen
+disk boundary follows using the regular collar. Green's identity gives
+\[
+ \int_B(-vC+\tfrac12|\nabla C|^2)
+ =-\tfrac12\int_B vN-\tfrac12\int_B vH
+       -\tfrac12\int_B C\tau C_t+\tfrac12\int_{\partial B} C\partial_\nu C .
+\]
+The \(C_t\) term vanishes by weak \(L^2\) convergence and strong local \(L^2\) convergence of \(C\)
+(the log potentials are uniformly \(L^4\)). Appendix~\ref{sec:A.4} gives the same finite limit of
+\(\int_B v\log v-\tfrac12\int_BvN\) at the two times because the pure local atom is exactly \(m\). For
+the localized energy we use the entropy density \(v\log v-v\). The subtracted masses have the same
+limit \(m\) at both endpoints. All collar terms have identical limits. Therefore the localized energy
+difference tends to zero. Its time derivative equals minus the localized action plus collar terms
+involving \((\log v-C)j\) and \(C_t\nabla C\). They vanish in time integral by Cauchy--Schwarz, bounded
+action, and smooth convergence to vacuum on the collar, using \(v|\log v|^2\to0\). This proves
+vanishing local action through the \emph{prescribed} slice, separately for each point.
+
+At the prescribed slice in each isolating disk minimize the radius enclosing a fixed small mass below
+the regularity threshold. The radius tends to zero in the current units, with center tending to the
+pole. At that radius all compact rescaled cylinders have vanishing action. Equation \eqref{eq:18}
+yields a static limit. Unit balls have small enough mass to give smooth convergence, and the closed
+unit ball at the center has positive mass. The two equations yield \(\nabla V=V\nabla C\), \(-\Delta
+C=V\). The harmonic ambiguity in the gradient vanishes by weak \(L^2\). Hence \(V\) is a standard
+profile by Appendix~\ref{sec:A.2} (the finite-mass Liouville equation). It exhausts the local atom.
+Recenter at the nondegenerate maximum and normalize by its height. The widths are \(o(d)\) and in the
+double case \(o(b)\). The separation and location follow from \eqref{eq:22}, \eqref{eq:23} and
+\eqref{eq:26}.
+
+For full-time labeling, on each late slice retain a nondegenerate local maximum \(x\) if, with
+\(\lambda=\sqrt{8/u(x,t)}\), one has \(\lambda<d\), mass above \(m/4\) on \(B_\lambda(x)\), and \(x\)
+is the unique maximum on \(\overline B_{2\lambda}(x)\). Each extracted peak passes these strict tests.
+There can be no extra one. Indeed on any offending subsequence the exhaustion just proved forces one
+extracted bubble of width \(\lambda'\le C\lambda\) to contribute a fixed positive mass inside
+\(B_\lambda(x)\), with center within \(\lambda+C\lambda'\). If \(\lambda'/\lambda\to0\) it gives a
+higher maximum in the doubled ball. For comparable widths, local \(C^2\) convergence, the unique
+critical point of the profile and strict concavity near it give uniqueness. Thus the number of
+selections is fixed for every sufficiently late slice. The implicit function theorem and strict tests
+give local \(C^1\) continuation and hence labels on the time interval.
+
+Finally the mass in \(B_{K\lambda}\) tends to \(mK^2/(1+K^2)\) at each peak. First take a regular
+compact set exhausting \(u_*\) to a prescribed tolerance, then disjoint large profile disks. On these
+sets the integrals of the pointwise minimum of \(u\) and its proposed approximation exhaust the total
+mass as the tolerance tends to zero. Nonnegativity gives the \(L^1\) limit. Every sequence has the
+required further subsequence with the same intrinsic selections and remainder, proving \eqref{eq:2}.
+
+\Needspace{7\baselineskip}
+\section{Limits of the two-point argument}\label{sec:12}
+
+At three points \(-re,0,re\), the force in the middle vanishes. The sharp-width conclusion from a
+nonzero external force cannot be applied to that point. Moreover the complement of two quanta can now
+carry a whole bubble. Section~\ref{sec:15} changes both the position to be followed and the estimate on
+its exterior. Sections~\ref{sec:16}--\ref{sec:20} avoid tracking all sites at once by using a different
+radius for each multiplicity.
+
+\Needspace{7\baselineskip}
+\section{Endpoint of the total mass interval}\label{sec:13}
+
+The hypothesis \eqref{eq:1} is automatic also for \(M=3m\). This does not include an atom of mass
+\(3m\). We prove the estimate directly for any finite \(M>0\), independently of
+\S\S~\ref{sec:4}--\ref{sec:11}.
+
+Fix a gauge for the heat solution. By positivity on positive slices, \(A=\nabla\log u\) is defined. Let
+\(B=\nabla c\), choose \(0<k<1/\tau\), and put
+\[
+       a=\frac{\tau(1+k)}{1+\tau},\qquad w=u^{-k}e^{-a c}.
+\]
+For a compactly supported nonnegative weight \(\phi\), integration by parts gives
+\begin{equation}\label{eq:31}
+ \begin{split}
+ \frac{d}{dt}\int\phi w
+ &=\int w\phi_t+\int w\nabla\phi\cdot(kA+(a/\tau-k)B)\\
+ &\quad +\int\phi w\left[-k(1+k)|A|^2
+     +k(1+k-a-a/\tau) A\cdot B
+     +a(k-a/\tau)|B|^2-(a/\tau)u\right].
+ \end{split}
+\end{equation}
+Indeed the density term differentiates \(w/u\) against \(u(A-B)\). The signal Laplacian differentiates
+\(w\) against \(B\). The mixed coefficient is zero and \(a/\tau-k=(1-\tau k)/(1+\tau)>0\). Thus the
+derivative is at most \(\int w(\phi_t+C|\nabla\phi|^2/\phi)\), interpreting the quotient by squared
+cutoffs.
+
+For completeness the Gaussian weight can be chosen uniformly on a final strip. Take a fixed
+\(s\in(0,T/2)\). On \([s,t_1]\) with \(t_1<T\), \(\nabla c,\Delta c\) are bounded, by interior
+regularity from a slightly earlier slice. On \(|x|\ge1,\ h=t-s>0\) the function
+\[
+             \varepsilon_1\exp(-|x|^2/h-C_1h)
+\]
+is a density subsolution for sufficiently large \(C_1\), since the quotient under
+\(\partial_t-\Delta+B\cdot\nabla+\Delta c\) is
+\(-3|x|^2/h^2+4/h-2B\cdot x/h-C_1+\Delta c\).
+Choose \(\varepsilon_1\) small on the unit circle by positivity. Comparison holds on the exterior by
+decay of the subsolution and nonnegativity of \(u\), using a time exponential to control the bounded
+zero-order term. Consequently for \(t\in[(T+s)/2,t_1]\),
+\(u(x,t)\ge c_{t_1}\exp(-2|x|^2/(T-s))\) on the plane. The prefactor may depend on \(t_1\), the
+quadratic coefficient does not. The signal grows at most linearly in space on these compact strips by
+the gradient bound.
+
+Choose \(P_0>2k/(T-s)+1\) and solve \(P'=8C P^2\), \(P(t_0)=P_0\), with \(t_0\) sufficiently close to
+\(T\) that \(P\) stays finite through \(T\). Use \(\phi=e^{-P(t)(1+|x|^2)}\chi(x/R)^2\) with a unit
+cutoff and \(|\nabla\phi|^2/\phi\le 8P^2|x|^2\phi+C'R^{-2}e^{-P(1+|x|^2)}\mathbf1_{R\le|x|\le 2R}\).
+Integrate \eqref{eq:31} to any \(t_1<T\). The last error vanishes as \(R\to\infty\) by the
+compact-strip Gaussian bound. The surviving bound depends only on \(t_0\). In particular \(\int_D w\le
+C_D\) uniformly for every fixed disk \(D\) on the final strip.
+
+The spatial mean of \(c\) on \(D\) is bounded above uniformly there. A smooth average has bounded time
+derivative by \eqref{eq:3} and the signal equation, and the difference to the disk mean is bounded by
+Poincaré and \eqref{eq:3}. Jensen's inequality for \(\log\) now gives
+\[
+ \frac1{|D|}\int_D u
+ \ge \left(\frac1{|D|}\int_D w\right)^{-1/k}
+                 \exp\!\left(-\frac{a}{k|D|}\int_D c\right)>c_D>0 .
+\]
+Take two fixed disks with disjoint closures a positive distance apart. Every sufficiently small ball
+misses one of them and thus has mass at most \(M-\eta_0\) for a fixed \(\eta_0>0\). This proves the
+endpoint claim. The argument gives no fixed gap below \(3m\) when \(M>3m\) is arbitrary.
+
+\Needspace{7\baselineskip}
+\section{A local form of transport}\label{sec:14}
+
+This section deduces \eqref{eq:19} from \eqref{eq:P} using the three-site estimate of \S~\ref{sec:15}.
+Section~\ref{sec:15} uses \S\S~\ref{sec:2}--\ref{sec:7} and does not depend on this deduction. A cutoff
+constant on a disk can detect changes in its mass using estimates only near the boundary. For this
+reason we need control near the \emph{gradient support}, even when the test itself is nonzero at
+uncontrolled concentrations.
+
+\noindent\textbf{Local assertion.} In parabolic units let \(K\) be compact and let \(K_b\) denote its
+closed \(b\)-neighborhood. Fix \(0<a\le\delta\le1\). On a regular compact time interval of length at
+most one suppose every \(a\)-disk centered in \(K_{3\delta}\) has mass at most \(4m-\eta\) throughout.
+For bounded Lipschitz tests with gradient supported in \(K\),
+\begin{equation}\label{eq:32}
+  |\langle f,U(t)-U(s)\rangle|\le
+  C_{a,\delta,\eta}\big(\operatorname{Lip}(f)+\|f\|_\infty\big)\sqrt{t-s}.
+\end{equation}
+The background constants are as in \eqref{eq:3}. There is no hypothesis outside this neighborhood.
+
+Take the larger of one and the supremum \(S\) of
+\[
+ \begin{gathered} w\,\frac{|\langle f,U(t)-U(s)\rangle|}{\sqrt{t-s}},\qquad 1\le R<2,\quad w=2-R,\\
+ \operatorname{supp}\nabla f\subset K_{R\delta},\qquad
+ \operatorname{Lip}(f)\le1,\qquad \|f\|_\infty\le w.
+ \end{gathered}
+\]
+This is finite by regularity on the compact strip. A choice attaining half a large supremum has
+\(t-s\le16M^2 w^4/S^2\). Subdivide into a bounded number of intervals of length
+\begin{equation}\label{eq:33}
+                        h\le c w^4/S^2.
+\end{equation}
+On each use the grid of \S~\ref{sec:6} at spatial radius \(b=aw/100\), covering \(K_{(R+w/4)\delta}\).
+Every exit test has gradient support inside \(K_{(R+w/2)\delta}\) and Lipschitz constant \(C/b\). A
+small fixed multiple of \(b\) times this test is admissible for the supremum at \(R+w/2\). Its
+unmultiplied change is at most \(CS\sqrt h/(wb)\). Thus all smallness margins hold by choice of
+\(c=c(a,\delta,M,\eta)\). The marked disks have the required upper bound because \(2b<a\).
+
+Apply the slab proof of \S~\ref{sec:6} on this piece with the two replacements of \S~\ref{sec:15},
+namely the three-site displacement bound and \eqref{eq:41} for the exterior flux. The number of marked
+squares is uniformly bounded. When flattening, change only components of doubled neighborhoods meeting
+the old gradient support, including all overlapping neighbors in each such component. On every skipped
+component the function is already locally constant. Components have diameter \(O(\ell)\) and the
+extension can keep the old values outside an additional \(O(\ell)\) buffer. Choose \(c\) so small that
+the enlarged change region stays within distance \(w\delta/8\) of the old gradient support. Thus the
+new gradient support is covered. The earlier half-slab is available without any control before the
+piece. This bounds the change by \(C\sqrt h\) independently of \(w,S\). Cauchy--Schwarz over the
+bounded subdivision gives \(S\le C\), proving \eqref{eq:32} by normalization.
+
+\noindent\textbf{Short time changes and a set of exceptional positions.} We claim that every fixed
+compact smooth test has change tending to zero over \([0,\ell_i]\) in a frame with \(\ell_i\to0^+\).
+Suppose otherwise and extract so the earlier snapshot \(U_i(-1)\) converges vaguely to \(\nu\). Inside
+a fixed large closed box containing the support with a margin of two, collect in \(Z\) all limits of
+centers \(y_i\) along any further subsequence for which some \(s_i\in[0,\ell_i]\), \(h_i\to0^+\)
+satisfy
+\begin{equation}\label{eq:34}
+                    \liminf U_i(s_i)(B_{h_i}(y_i))\ge4m.
+\end{equation}
+Include limits at the boundary, allowing the centers to approach from outside. The set is closed by
+diagonal selection, hence compact. In this construction the sequence of the earlier snapshots stays
+fixed along all further extractions. At every \(y\in Z\) apply \eqref{eq:P} with spatial center
+\(x_i+r_i y_i\), top time \(t_i+r_i^2s_i\) and radius \(r_i\sqrt{1+s_i}\). This keeps the \emph{same
+earlier time} for all these comparisons. After further vague extraction the new top measure has mass at
+least \(4m\) at zero by testing fixed closed disks. The earlier measure is the translate of \(\nu\),
+since the radius ratio tends to one. Consequently
+\begin{equation}\label{eq:35}
+        Z\subset\{y:\limsup_{h\downarrow0}\nu(B_h(y))/h=\infty\}.
+\end{equation}
+
+Both coordinate projections of this exceptional set have length zero. For each \(N\), cover by balls of
+radii below one with \(\nu(B_h)>Nh\). The disjoint-ball covering lemma gives a disjoint subfamily whose
+fivefold dilates cover the set, so either projection has outer length at most \(10M/N\). Let
+\(N\to\infty\). The use of linear density, rather than planar area density, supplies lines along which
+a test can change.
+
+Approximate the given test uniformly by a smooth function whose gradient support misses \(Z\). In a
+rectangular grid of arbitrarily small mesh choose all vertical and horizontal lines outside the
+corresponding projections. Take constant sampled values in the cells, zero outside the support box, and
+smooth on a scale smaller than the distance of the finitely many grid lines from \(Z\) and smaller than
+the mesh. There is a fixed zero margin near the outer boundary. The approximation error is bounded by
+the modulus of continuity at a constant times the mesh. On a neighborhood of its gradient support the
+cap in \eqref{eq:32} holds eventually for some positive \(a,\delta,\eta\). Otherwise let all three tend
+to zero and extract a limiting center on the gradient support belonging to \(Z\). Thus \eqref{eq:32}
+makes the approximating test change by \(o(1)\) at fixed mesh. The original error costs at most twice
+the total mass times the uniform approximation error. This contradicts the supposed change. The proof
+also applies to arbitrary moving start times in compact interior frame intervals by recentering time.
+
+This qualitative statement suffices for \eqref{eq:19}. Fix a small mass tolerance inside the regularity
+threshold. Given a late starting time \(t\) and \(0<h\le c_0 d(t)^2\), tile by squares of side
+\(b=L\sqrt h\). Mark those whose concentric \(8b\)-disk has initial mass over the tolerance. In
+unmarked squares a fixed cutoff keeps the \(4b\)-disk below twice the tolerance. Indeed take \(L\)
+sufficiently large, \(c_0\le L^{-2}\) and the start sufficiently late. Failure for arbitrarily large
+\(L\) and arbitrarily late starts with \(b\le d(t)\) violates the qualitative assertion. Flatten the
+bounded Lipschitz test on the bounded number of marked squares as in \S~\ref{sec:6}, with endpoint cost
+\(Cb\operatorname{Lip}(f)\). On the rest sum the interior estimates in cylinders of radius \(c'\sqrt
+s\) at elapsed time \(0<s\le h\). This gives integrated flux \(C\sqrt h\) as in \S~\ref{sec:6}.
+Geometric concatenation proves \eqref{eq:19}.
+
+\noindent\textbf{Consequences of \eqref{eq:P}.} After \eqref{eq:19}, any earlier frame slice is smooth
+away from finitely many atoms by Appendix~\ref{sec:A.1}. Its upper linear density is zero at every
+non-atom. Thus \eqref{eq:P} actually implies that \emph{every concentration of mass at least \(4m\) has
+an atom at the same position at every fixed earlier time} of a limiting family. To compare times
+\(s<t\), center at the position, take top time \(t_i+r_i^2t\) and radius \(r_i\sqrt{t-s}\). The earlier
+time is precisely \(t_i+r_i^2s\). This includes times with arbitrarily small fixed positive difference
+in the original frame. No positive uniform lower bound on the predecessor was used in the preceding
+proof.
+
+\noindent\textbf{A sufficient signal estimate.} With \(q=C_s\) in frame units the exact identity is
+\begin{equation}\label{eq:36}
+ \langle f,U(t)-U(s)\rangle
+  =\tau\langle f,q(t)-q(s)\rangle-\int_s^t\langle\Delta f,q(l)\rangle\,dl.
+\end{equation}
+Thus vanishing of the pairings of \(q\) at arbitrary times between the snapshots against all fixed
+compact smooth tests, restricted to frames whose upper snapshot has at least \(4m\) at the origin in
+the limit, suffices for \eqref{eq:P}. Conversely full stationarity at shrinking scales gives vanishing
+on all frames by \eqref{eq:4} and \(\tau q=U+\Delta C\). Split the heat history into ages below
+\(\varepsilon\), bounded positive ages, and ages past \(H\). Against a differentiated smooth test the
+first costs \(O(\sqrt\varepsilon)\), the last \(O(1/\sqrt H)\), and the middle sees a constant measure.
+This is a consequence for the diffusing field, with no summability hypothesis.
+
+\Needspace{7\baselineskip}
+\section{Transport through a third quantum}\label{sec:15}
+
+This section extends the transport and parabolic limits of the base theorem. It uses no bound on the
+time derivative of the signal beyond the energy estimates.
+
+\begin{proposition}\label{prop:three}
+Replace \eqref{eq:1} by
+\begin{equation}\label{eq:37}
+ \sup_x u(t)(B_{\kappa d(t)}(x))\le 4m-\eta .
+\end{equation}
+Then \eqref{eq:19} holds, there is a full narrow trace with positive regular remainder, and
+\eqref{eq:22} holds with upper bound \(4m-\eta\). This includes \(M\le32\pi\) by \S~\ref{sec:13}. Every
+terminal atom below \(3m\) has the resolution of \S\S~\ref{sec:8}--\ref{sec:11} separately.
+Quantization of larger atoms is treated separately below.
+\end{proposition}
+
+Two changes are needed. We first track a point determined by a close pair or triple. The location must
+be independent of any peak where the force may vanish. Then we estimate transport outside a disk
+containing two quanta. The exterior can now contain a whole critical profile.
+
+\Needspace{6\baselineskip}
+\subsection{A symmetric function of the close centers}
+
+Use the hypotheses of \S\S~\ref{sec:4}--\ref{sec:5} with total bound \(4m-\eta\). On good slices of
+\eqref{eq:15}, take the least radius enclosing \(3m/2\), and call twice this radius \(b\). The proof of
+\S~\ref{sec:4} through the two exponential bounds for \(b\) still works. In \(\sigma\) units the first
+concentration is an atom containing two or three profiles by \eqref{eq:8}. The minimum distance among
+its profiles is asymptotic to \(b/\sigma\) in those units. Indeed the atom is exhausted, each profile
+has width negligible compared to its nearest separation and no disjoint group can also carry two
+quanta. In units \(b\), about the realizing disk, a subsequence therefore shows two or three distinct
+poles of mass \(m\), minimum distance one, and no other mass at finite distance. A third profile
+escaping these units is allowed. These assertions follow by taking the finite ratios of the extracted
+distances to the minimum, using the exhaustion first in large fixed multiples of each width. The rate
+bounds follow from the capped estimate at the minimum radius and \eqref{eq:9} exactly as before. Use
+\(B\) large and \(a>0\) small so \(e^{-Bn}\le b\le e^{-an}\).
+
+For two points use their midpoint. For three distinct points \(z_i\), write \(P_{ij}=(z_i+z_j)/2,\
+G=\sum z_i/3\). Choose smooth functions taking values in \([0,1]\). Let \(U_{ij}\) be the product over
+the other two edges of a cutoff of the ratio of edge lengths \(|z_i-z_j|/|\text{other edge}|\), one up
+to \(1/10\) and zero from \(1/5\). Let \(V_k\) be a cutoff of \(|z_k-P_{ij}|^2/|z_i-z_j|^2\), one up to
+\(1/100\) and zero from \(1/25\), with \(k\) opposite \(ij\). Set
+\begin{equation}\label{eq:38}
+ \mathcal{P}=G+\sum_{ij}(U_{ij}+V_k)(P_{ij}-G).
+\end{equation}
+The sum uses unordered edges. The positive supports are disjoint. On a middle region \(V_k>0\) the
+other lengths lie between \(0.3\) and \(0.7\) of the longest, precluding both a second middle region
+and a short edge cutoff. Far out the formula is exactly the short pair midpoint. Derivatives of orders
+one and two are bounded by \(C,C/b\) when the minimum distance is comparable to \(b\), by homogeneity
+and the exact far formula.
+
+On the limiting configurations in \(b\) units a point whose position matters in \eqref{eq:38} has a nonzero force
+\[
+                 \sum_{j\ne i}\frac{z_j-z_i}{|z_j-z_i|^2}.
+\]
+For two points this is immediate. With three points the force vanishes exactly when the point is the
+midpoint of the other two. This zero set lies strictly inside the region where the selector is
+independent of the middle point. At infinity the distant third is ignored. More precisely, outside the
+regions where we can omit one point with a strict buffer (e.g. middle ratio in length below \(1/20\),
+or short edge ratios below \(1/20\)), the relevant forces are bounded below by compactness. On those
+regions the two retained points have forces bounded away from zero. Thus every required point,
+including those in the transition regions, has width at most \(\exp(-e^{a' n})\) for a common \(a'>0\).
+Use the linear test of \S~\ref{sec:4} with direction the normalized force and support a small fraction
+of the minimum separation. Its symmetrized limit is the projection of the displayed sum times
+\(m^2/(2\pi)\). The same local \(L^2\) estimate applies because no other core meets this support. This
+argument places no width bound of that strength on the omitted point.
+
+\Needspace{6\baselineskip}
+\subsection{Defining and comparing the tests}
+
+We spell out an intrinsic reading of \eqref{eq:38}, since arbitrary choices of centers at every good
+time would not justify differentiating it. Take the dyadic radii of \S~\ref{sec:5} with \(a'\)
+decreased and upper bound \(e^{-(B+2)n}\). At each such \(\rho\), take all the roots of \S~\ref{sec:5}
+with mass at least \(m-\epsilon_0\) in the \(\rho/8\)-disk, with \(4\epsilon_0<\eta\) and
+\(\epsilon_0<m/10\). Use a nonnegative cutoff bounded by one as there.
+
+Distinct roots are separated by at least \(\rho/4\) for small enough \(\epsilon_0\) and large \(n\).
+Here is a justification that also treats a possible unforced third point. In a violating sequence
+rescale about a qualifying disk by \(\rho\). In \(\sigma\) units the enclosing atom is exhausted by
+profiles. As \(\rho=o(b)\), at most one profile contributes in these coordinates, and local mass in any
+fixed multiple of \(\rho\) is at most \(m+o(1)\). This last bound also follows directly by extracting
+at the new disk in \(\sigma\) units, since two contributing profiles would violate the global minimum
+separation. The mass in the qualifying disk makes the derivative matrix uniformly positive definite
+along a segment of length \(\rho/4\) from its root, the other contribution being
+\(O(\epsilon_0)+o(1)\). Disjoint qualifying disks therefore number at most three. Two such roots cannot
+have distance \(o(b)\), by the same exhaustion on the scale of their distance if it is larger than
+\(\rho\). Every required sharp point has its unique root by \S~\ref{sec:5}. In \(b\) units a qualifying
+root at finite distance converges to a pole. In particular, if just two qualify while three poles are
+present, the omitted one lies where \eqref{eq:38} agrees locally with the retained midpoint. An
+unrelated distant qualifying root leaves this midpoint unchanged.
+
+Denote the resulting point by \(P_\rho\), and put
+\begin{equation}\label{eq:39}
+ \mathcal{T}_\rho(x)=\sum_j D_j\mathcal{P}\, A_{\rho,Z_j}^{-1}\Phi_{\rho,Z_j}(x)
+\end{equation}
+using the midpoint convention for two roots. Terms with zero coefficient can be discarded. At each good
+time this point is within \(Cb\) of a disk of radius \(Cb\) containing \(2m-o(1)\), since the far
+formula ignores every sufficiently distant point. In particular all choices of \(\rho\) agree to
+\(O(b)\).
+
+For the clock distance \(l=\int_s^t(1+\sqrt D)\) on good times we have
+\begin{equation}\label{eq:40}
+ |P_\rho(t)-P_\rho(s)|\le Cl,\qquad
+ \|\mathcal{T}_\rho(t)-\mathcal{T}_\rho(s)\|_2\le C\rho l .
+\end{equation}
+To see the first bound when \(l\) is comparable to or larger than the larger \(b\), compare the two
+disks by \eqref{eq:18}. Their masses add to more than the total by a fixed margin. For the localized
+equation, the source costs \(Cl/L\) on bounded cutoffs, negligible for small \(l\). For large \(l\),
+the disks lie at distance at most \(CL\), so either \(l\ge cL\) or the same comparison works. The
+second bound is immediate for \(l\ge c\rho\) by the individual \(C\rho^2\) norms.
+
+It remains to check sequences with \(l=o(\max b)\). At the larger scale the two configurations have the
+same vague limit by \eqref{eq:18}. The smaller \(b\) must be comparable, since otherwise an additional
+disk carrying two quanta would either give a double pole or escape, both impossible by the total bound.
+Both limiting closest distances are therefore the same. On this common configuration use a fixed
+neighborhood where the formula ignores a middle or far point if its limiting force is zero or it
+escapes. Otherwise all finite points with nonzero force have sharp roots at both times. Only a fixed
+finite number of matched sharp roots are needed. Each moves by \(O(l)\). When \(l=o(\rho)\) this
+follows from the inverse matrix argument of \S~\ref{sec:5}. For \(l\gtrsim\rho\), a disk of radius
+\(C(l+\rho)=o(b)\) about the old root retains a fixed positive mass by \eqref{eq:18}, so it must
+intersect the new sharp core disk by exhaustion at that site. This proves the point estimate by the
+derivative bound for \eqref{eq:38}. For \(l=o(\rho)\) the matrices change by \(O(l/\rho)\), and the
+coefficients in \eqref{eq:39} by \(O(l/b)\). Translation of a bump costs \(C\rho l\) in \(L^2\),
+proving \eqref{eq:40}. These sequential arguments give uniform constants by testing a putative
+unbounded ratio. On a fixed level the assertions extend to the good closure.
+
+At good density points \(P_\rho'=\int\mathcal{T}_\rho\,v_t\). Indeed the contributing sharp roots have
+strict mass margins and invertible matrices, so on nearby good times they are the same implicit
+branches. To make the neighborhood assertion precise, if no such local description existed for
+arbitrarily large levels, choose offending good points and pass to their limiting configurations. In a
+region with an omitted point strictly inside the constant part, all sufficiently close good
+configurations use exactly the same pair formula by the preceding common-limit argument. Else every
+needed sharp root has mass \(m-o(1)\) in its qualifying disk, and its unique continuation qualifies
+locally. Any additional root can only occur where the formula ignores it. This gives the local
+description, using the buffered regions above. Differentiation now uses the ordinary chain rule along
+the good set.
+
+Interpolate \emph{the point and the test} linearly in the clock on every bad gap. In particular the
+tests may be sums at different centers. Their time derivatives have \(L^2\) norm at most
+\(C\rho(1+\sqrt D)\) by \eqref{eq:40}, and their spatial gradients are bounded. Their Laplacians still
+have the two bounds used for the dyadic cross terms in \S~\ref{sec:5}. The supports remain in the exact
+region since only endpoint tests are used. The bad-time error between the differentiated point and the
+tested density derivative is bounded in integral by \eqref{eq:17} times a constant. Integrate
+\eqref{eq:21} as in \S~\ref{sec:5} and average \eqref{eq:39} over the radii. One gets point
+displacement \(O(e^{-cn})\) on the good set of each level, using \(b\le e^{-an}\) for endpoint
+discrepancies. Between levels the disk comparison still has the margin \(\eta-o(1)\). Thus the full
+dichotomy of \S~\ref{sec:5} holds under the new total bound.
+
+\Needspace{6\baselineskip}
+\subsection{Transport outside the retained disk}
+
+In the second alternative take the level threshold large enough that the disk is inside \(B_{1/4}(p)\)
+and has mass at least \(2m-\eta/2\) throughout. Work with the localized density \eqref{eq:20} on the
+slab of \S~\ref{sec:6}, translating \(p\) to zero. The new inner annuli below lie in the exact region.
+On the exterior of \(B_{1/4}\) the total cutoff mass is at most \(2m-\eta/2\). We prove
+\begin{equation}\label{eq:41}
+                   \int_{\mathrm{interval}}\int_{|x|>1}|j|\le C.
+\end{equation}
+The inner concentration makes the global energy unsuitable for this step.
+
+On any compact regular part of the interval let \(S\ge1\) be the maximum of 1 and the supremum of
+\[
+ (R-1/2)\,|\langle f,v(t)-v(s)\rangle|/\sqrt{t-s}
+\]
+over \(1/2<R\le1\) and tests vanishing on \(B_R\) with Lipschitz constant at most one and sup norm at
+most \(w=R-1/2\). This is finite on a regular compact strip. On each interval of length
+\begin{equation}\label{eq:42}
+                          h\le c w^4/S^2
+\end{equation}
+choose a padded annulus of thickness \(c_0w\) in \((R-w/2,R)\) of initially small mass by disjoint
+counting. A cutoff supported there with gradient \(O(1/w)\) changes by at most \(CS\sqrt h/w^2\)
+because a sufficiently small constant times \(w\) times the cutoff is admissible at \(R-w/2\). The
+smaller padded collar stays below the small regularity threshold. Every interval giving at least half a
+large supremum has length at most \(C w^4/S^2\) by the trivial mass bound. Thus a bounded number of
+pieces of length \eqref{eq:42} suffice for that interval.
+
+On each piece \([a,a+h]\) we claim \(\int_a^{a+h}\int_{|x|>R}|j|\le C\sqrt h\). Split it into dyadic
+slabs approaching both endpoints, of lengths \(\ell^2\) comparable to their endpoint distance, leaving
+a fixed multiple of this length as buffer on both sides. In \(\ell\) units the new inner collar is
+regular by the small mass estimate and has thickness comparable to \(A=w/\ell\gg1\). Cut out its
+interior, retaining the old outer cutoff. The radius of this hole can be much larger than its collar
+thickness. To preserve uniform constants, smooth the field inside the hole at scale \(A\) instead of
+replacing it by a single constant.
+
+In these new units denote the old localized fields by \(v,C\). Use \(\widetilde v=\zeta^4v\), with
+\(\zeta=0\) inside and one outside, and
+\[
+       \widetilde C=C-\theta(C-P_{A^2}C).
+\]
+Here \(\theta=1\) inside, zero on a neighborhood of the retained density support, both transitions in
+the regular collar with derivatives costing \(C_j A^{-j}\). Write \(H=C-P_{A^2}C\). By \eqref{eq:3}
+applied through the original slab scale, \(\|H\|_2\le CA\), and both gradients in its definition have
+bounded weak \(L^2\) norm. This gives the same weak bound for the new field. The last estimate of
+\eqref{eq:3} at heat ages at most one follows by commuting the bounded multipliers past the
+differentiated heat kernel as in \S~\ref{sec:6}. More explicitly the commutator on the gradient is
+dominated by \(C A^{-1}P_{2h}|\nabla H|\) in a disk of radius \(O(1/\ell)\), with Gaussian decay beyond
+a larger disk. Its \(L^2\) cost is at most \(CA^{-1}\ell^{-1/2}h^{-1/4}\) by the local \(L^{4/3}\)
+estimate. This is uniform since \(\sqrt\ell\le Cw\). The \(H\nabla\theta\) term costs \(Ch^{-1/2}\).
+
+Applying \(\tau\partial_t-\Delta\) gives as sources the old signal error with bounded multipliers and
+smoothing, \(\theta P_{A^2}v\), \((1-\theta-\zeta^4)v\), and the product derivatives of the transition
+with \(H\). The first three have bounded \(L^2\) norm by \eqref{eq:20}, heat smoothing and collar
+regularity. The second derivative of the cutoff costs \(C/A\) after pairing with \(H\) in \(L^2\). For
+the first derivative use the bounded collar gradient together with its weak \(L^2\) bound, giving \(C
+A^{-1}(1+|\log\ell|)^{1/2}\) by layer integration on the disk. The new density source has \(L^1,L^2\)
+norms \(O(1/A)\) and logarithmic cost \(O((1+|\log\ell|)/A)\) by the summable unit-square estimates in
+\S~\ref{sec:6}, since at most \(C\ell^{-2}\) squares are used. For the old collar the corresponding
+scale is \(L/\ell\). Consequently \eqref{eq:6} and \eqref{eq:8} with the source correction hold
+uniformly. The coarse logarithm argument uses the total mass upper bound only.
+
+The new density has total mass below \(2m-\eta/2\) throughout. The capped estimate at the reduced
+radius and \eqref{eq:6} thus bound \(F_1\) above and below in the interior of each buffered slab by the
+two differential arguments of \S~\ref{sec:2}, with no exit test needed. The action on the slab is
+bounded, so the exterior flux costs \(C\ell\) in the old units. Summing gives the claim. Applied to the
+near-maximizing interval and its bounded subdivision, with the old \(L^1\) source from \eqref{eq:20},
+this bounds \(S\) by a fixed constant. Taking \(R=1\) in \eqref{eq:42} and covering the compact strip
+by boundedly many pieces proves \eqref{eq:41}, uniformly as the strip exhausts the interval.
+
+Return to \S~\ref{sec:6}. After the split, use \eqref{eq:41} on the marked square outside the flattened
+neighborhood in place of the subcritical cylinder estimate. All other parts of that proof apply without
+change. This gives \eqref{eq:19} under \eqref{eq:37}. For a pure limiting family, repeat \S~\ref{sec:7}
+on an isolated disk of mass below \(4m\), using \eqref{eq:38}--\eqref{eq:40} on high levels. The disk
+retained by the high-level estimate must coincide with the isolated point in the limit, since the
+collar is empty and regular. Hence \eqref{eq:22} follows with the new cap. At any terminal atom below
+\(3m\), a fixed physical localization has total mass strictly below \(3m\), so
+\S\S~\ref{sec:8}--\ref{sec:11} apply there. This proves the proposition.
+
+\Needspace{7\baselineskip}
+\section{What can move in a limiting family?}\label{sec:16}
+
+Assume \((P_4)\) from now on. By \S\S~\ref{sec:14}--\ref{sec:15} we have \eqref{eq:19}, hence the full
+trace and continuous vague limits on all the frames of \S~\ref{sec:1}. Compact time intervals have
+uniform convergence on each fixed compact test, by equicontinuity and extraction. Each limit has
+constant finite total mass and is uniformly tight on compact time intervals, by the large cutoff
+argument of \S~\ref{sec:7}. In the original units tightness and regularity on the complement give a
+finite nonempty terminal atom set and positive integrable remainder. On approaching any non-atom in an
+interior frame the convergence is smooth in a smaller space-time cylinder, by small mass and
+\eqref{eq:19}. Every atom costs a uniform positive amount. We record three facts, including their time
+directions.
+
+\noindent\textbf{A path with a local mass margin is fixed.} Suppose a continuous path \(z(s)\) carries
+at least \(a>0\) in a limiting family. Locally in time suppose some surrounding disk has total strictly
+less than both \(2a\) and \(a+2m\), with uniform margins. On each compact inner time interval all
+positions at which the path has mass at least \(4m\) belong to the \emph{finite} atom set of one
+earlier slice by \S~\ref{sec:14}. Where the mass at the path is strictly below \(4m\), we may shrink
+the surrounding disk and the time interval so the approximants there have total below \(4m\) by a
+uniform margin. This latter time set is open by upper semicontinuity along the path. We prove local
+constancy there. Choose a padded annulus free of atoms at the starting interior time. Use continuity
+and a finite cover to obtain a regular collar for a short open interval. Take the cutoff of
+\eqref{eq:20} there. It is one near the path.
+
+On this interior interval use \eqref{eq:6}, \eqref{eq:10} at a fixed small radius. The monotone
+quantity \(F_r+Cs/r^2\) has, after extracting at rational times, the bounded and diverging portions
+described in \S~\ref{sec:7}. On a bounded portion, pass to a weak \(L^2\) limit of the action speeds on
+any compact inner strip. A tent of height \(l/3\) about the old position for displacement \(l\) detects
+a change at least \(c l\), since the new atom leaves less than \(a-c'\) on the tent. It lies in the
+exact disk for nearby times. Inequality \eqref{eq:18} implies \(z\in W^{1,2}\). A weak local \(L^2\)
+limit of the true signal derivatives satisfies \eqref{eq:21}. In that identity test against
+\[
+              \phi=\zeta(s) e\cdot(y-z(s))\chi((y-z(s))/\varepsilon).
+\]
+Approximation in time at fixed \(\varepsilon\) justifies the test. The \(L^2\) norm of \(\phi_s\) tends
+to zero and that of \(\Delta\phi\) is bounded on tubes of vanishing area in space-time. Thus the right
+side tends to zero. On the left the mass off the graph contributes zero in the limit by dominated
+convergence with bound \(CM(1+|z'|)\). The remainder is \(\int\zeta(s)\nu_s(\{z(s)\})e\cdot
+z'(s)\,ds\). Even a variable mass bounded below suffices. This proves constancy.
+
+On a diverging portion subdivide if necessary to work in the fixed radius units. Sections~\ref{sec:5}
+and~\ref{sec:15} give vanishing transport or a fixed limiting point carrying at least \(2m\)
+throughout. In the latter case it must equal the path by the second local margin. In the former,
+interior tests are constant and so is the path. Continuity glues the two portions. The open set where
+the atom has mass below \(4m\) has only countably many components and the path is constant on each.
+Adding the finite set of positions at all remaining times gives a countable image. A continuous path on
+an interval with countable image is constant. This also applies when the surrounding disk is chosen
+separately at each time.
+
+\noindent\textbf{A pure last slice fixes the entire past.} If the last measure has finite support,
+\S~\ref{sec:3} excludes a diffuse point at any earlier time. The distant terminal disk there is chosen
+disjoint from the entire finite set. On a maximal-count interval the atoms are isolated and have
+constant masses by testing across the empty regular collars. The path assertion applies with
+arbitrarily small residual mass. The maximal-count argument of \S~\ref{sec:7} proves constancy back to
+every finite past age. This includes parabolic frames ending at the trace, by continuity and the same
+proof on strictly earlier intervals. In particular \eqref{eq:22} holds without its upper bound. The
+argument has given no forward persistence from a pure slice.
+
+\noindent\textbf{Persistent atoms and diffuse mass.} Suppose an atom has constant mass \(a\ge m\) on an
+open interval. We show that there is no diffuse part on this interval. By the first assertion we may
+put the atom at zero. On each compact inner interval the residual mass of small disks tends to zero
+uniformly. Otherwise take a converging sequence of times and test a fixed closed disk before shrinking
+it, contradicting the fixed atom mass. Hence there is a punctured neighborhood with regular convergence
+on compact subannuli. Uniformly in time there,
+\[
+                 x\cdot\nabla C=-a/(2\pi)+o(1),\qquad
+                 |x|\,|\nabla C|\le C_0'\qquad(x\to0).
+\]
+Indeed in any further shrinking units the source at each fixed past age tends to \(a\delta_0\). Formula
+\eqref{eq:4}, followed by compact regularity on the unit annulus, gives these estimates. This argument
+can always be implemented by a diagonal in the original sequence.
+
+Suppose a diffuse support point is present. In a short time move positive mass along a path avoiding
+that slice's finitely many atoms into a small annulus about zero, by \eqref{eq:14}. The arrival time
+\(s_0\), annulus and slightly later time \(t\) may be chosen so the annulus lies inside
+\(B_{\sqrt{t-s_0}/4}\) and \(\sqrt{2(t-s_0)}\) is in the radial range just obtained. Indeed fix the
+duration first, then the annulus, then a sufficiently short travel time. With
+\(R(s)^2=\varepsilon^2+t-s\) use
+\[
+       \Psi=\big(1-|x|^3\chi_0(|x|/l)/R(s)^3\big)_+^3 ,
+\]
+where \(\chi_0\) is the inner cutoff of \S~\ref{sec:10}. For \(2l\le |x|\le R\), the density adjoint
+applied to \(|x|^3/R^3\) is at most
+\[
+  \frac{|x|}{R^3}\left[3(3-4+o(1))+\tfrac32 |x|^2/R^2\right]<0 .
+\]
+On the transition the cost is \(Cl/\varepsilon^3\). Pass from the original density identity first at
+fixed \(l,\varepsilon\), since all test derivatives are supported on regular annuli. Let
+\(l\downarrow0\) before \(\varepsilon\downarrow0\). The final mass tends to \(a\), the initial integral
+exceeds it by a fixed amount, and the test integral cannot decrease in these limits. This contradiction
+proves the assertion. The cubic power is important for a single quantum.
+
+\Needspace{7\baselineskip}
+\section{The smooth mass spectrum}\label{sec:17}
+
+Here and below a \emph{smaller scale} means \(r_i=o(d(t_i))\), so all fixed time intervals in these
+units are available. Let a limiting family have total \(A>0\) and no atom at time zero. Then on an open
+interval about zero there are no atoms. Otherwise use tightness and the uniform cost of an atom at
+converging times. Small mass regularity gives smooth convergence of the density on compact subsets of
+that open strip.
+
+We first prove \(A\in m\mathbb N\). This assertion is about all the mass at finite distance, even when
+the original solution has other singularities elsewhere. In the chosen units take \(L_i\to\infty\) so
+slowly that \(L_i r_i=o(d(t_i))\) and on \([-L_i^2,L_i^2]\) the mass inside \(B_{5L_i}\) is at most
+\(A+o(1)\). For each fixed integer enlargement this follows from compact-test convergence and constancy
+of the limiting mass, by using a further slightly enlarged cutoff. Then diagonalize. At time zero a
+fixed compact disk holds \(A-\epsilon\) or more for large \(i\). A test equal to one there and
+supported on \(B_{L_i}\) loses at most \(C\sqrt c\) on \([-cL_i^2,cL_i^2]\) by \eqref{eq:19}. Choose
+\(\epsilon\) and \(c\) inside the small mass margin. The collar between \(2L_i\) and \(4L_i\) is
+regular on a shorter interval in \(L_i\) units. Localize there by \eqref{eq:20}.
+
+At zero all disks of some fixed small radius \(r_*\) in the original frame units have localized mass
+strictly below \(2m\) with uniform margin. In compact regions this follows from the nonatomic finite
+measure, by a finite cover. Centers escaping the frame see at most \(2\epsilon\) because of the large
+retained compact disk and the total cutoff budget. Thus \eqref{eq:11} and \eqref{eq:12} hold at \(r_*\)
+with arbitrarily large allowed backward factors as \(i\to\infty\), in the fixed-collar normalization of
+\S~\ref{sec:6}. Formula \eqref{eq:13} gives \(A\in m\mathbb N\).
+
+If \(A=2m\), the minimum \(3m/2\)-radius of the cutoff at zero is bounded above and below in frame
+units and any realizing center stays bounded. For the lower bound use nonatomicity and the same escape
+estimate, with the small radius decreased. A fixed larger disk supplies the upper bound. Thus in those
+minimum-radius units one would have a diffuse slice of total \(2m\) and a total cutoff budget strictly
+below \(3m\). This contradicts \S~\ref{sec:8}. To spell out applicability, the uniform collar is fixed
+in \(L_i\) units, the available time in minimum-radius units tends to infinity in both directions, and
+\eqref{eq:19} holds in the original solution. A subsequent slowly enlarging scale about zero has last
+slice \(2m\delta_0\) and pure constant past by \S~\ref{sec:16}. At escaping centers the remaining
+budget is subcritical. These are exactly the inputs for \eqref{eq:25}, including its global smoothed
+field term. The future comparison \eqref{eq:24} then uses a fixed large \(H\) before increasing \(i\).
+Thus no density or action estimate at infinity in the original frame was assumed.
+
+This proves the spectrum in Theorem~\ref{thm:B}. For later use, call an open smooth strip of a
+smaller-scale limit of total \(jm\), \(j\ge3\), an obstruction of index \(j\). The term only means a
+possible obstruction to resolution. If \eqref{eq:H} holds, none exists. On a smooth interior slice a
+sufficiently large \emph{fixed} disk holds more than \(p\) and its fixed enlargement has bounded
+rescaled height. Conversely under \eqref{eq:2} no such strip is possible by the disk computation of
+\S~\ref{sec:20}.
+
+One more consequence of \eqref{eq:11}--\eqref{eq:13} is needed. Any atom of mass \(\alpha<2m\) on an
+interior slice is exactly \(m\). On a further slow zoom about the atom, the slice converges to
+\(\alpha\delta_0\). To construct it, take successively smaller fixed relative radii so the residual on
+compact rescaled disks tends to zero, and choose the approximation indices last. The past is the same
+pole by \S~\ref{sec:16}. On a fixed disk the mass stays strictly below \(2m\) through a short future by
+\eqref{eq:19}, using a slightly enlarged disk at zero. An empty past collar is regular through this
+shorter future by the same estimate and small mass regularity. Use \eqref{eq:20} and \eqref{eq:11} at a
+fixed small radius in these units. The individual-atom assertion of \S~\ref{sec:3} applies. More
+explicitly, zoom once more by a slowly vanishing factor. The uniform backward action supplies
+\eqref{eq:12} out to growing factors and the cutoff sources vanish, giving \eqref{eq:13} for this atom.
+This does not assume persistence after the original slice.
+
+\Needspace{7\baselineskip}
+\section{Induction at a prescribed atom}\label{sec:18}
+
+Fix an integer \(k\ge1\). Assume that no obstruction of index \(3\le j\le k\) occurs. We show that
+every atom on an interior smaller-scale limiting slice with mass below \((k+1)m\) is an integer
+multiple of \(m\). We also obtain the geometry needed for exhaustion. The argument is local. It
+suffices to exclude obstructions among further smaller scales of that atom, with centers tending to it
+and times tending to that slice in the outer units. For a terminal point \(a\) one may restrict
+throughout to physical centers tending to \(a\) and times tending to \(T\). Any such visible total is
+at most \(M_a\) by testing fixed physical neighborhoods before shrinking them. Diagonal sequences of
+such rescalings are again rescalings of the original solution. All budgets below refer to a fixed
+neighborhood of the atom after isolating it.
+
+The case \(k=1\) was proved in \S~\ref{sec:17}. Assume \(k\ge2\) and the lower cases. Consider
+\(km\le\alpha<(k+1)m\). On a slow zoom at this atom the last slice is \(\alpha\delta_0\), so on any
+fixed backward strip, say \([-4,0]\), the limit is that constant pole by \S~\ref{sec:16}. We use the
+same argument if a constant pole was given from the outset. In these units all fixed disks about zero
+have mass \(\alpha+o(1)\) uniformly on the strip. There is no assertion about mass escaping the frame.
+Choose
+\begin{equation}\label{eq:43}
+          p_k=(k-\tfrac12)m,\qquad
+          b_i(s)=\min\{r:\max_{|x|\le1}U_i(s)(B_r(x))\ge p_k\}.
+\end{equation}
+Write \(X_i(s)\) for a realizing center. Positivity gives continuity of the radius and one may use a
+measurable center as in \S~\ref{sec:10}. Both tend uniformly to zero. Any sequence of times in the
+strip rescaled by \(b_i=b_i(s_i)\) at \(X_i(s_i)\) has, on extraction, a full limiting family of
+constant total \(A\in[p_k,\alpha]\). At the central time its closed unit disk has mass at least
+\(p_k\), and every open unit disk has mass at most \(p_k\). All finite competing centers are interior
+to the constraint of \eqref{eq:43}. The upper total follows by fixed disks in the outer frame at the
+central time, then by \eqref{eq:19} at other times. In all uses of this argument the strip can be
+shortened on the left, so the outer budgets hold with an earlier buffer. Even at the right endpoint
+this new frame is subparabolic and has a future.
+
+\Needspace{6\baselineskip}
+\subsection{Why this slice cannot have a diffuse part}
+
+For a short open interval about the central time every half-unit disk of the limiting family has mass
+at most \((k-1/4)m\). Apply \eqref{eq:19} to cutoffs supported in the open unit disks, equal to one on
+the smaller disks, with a common Lipschitz constant. This bound concerns every finite center of the
+limiting plane. Therefore every atom on this interval is quantized by induction and has at most \(k-1\)
+quanta. If diffuse mass occurs at zero, a positive regular bump persists on a smaller open interval. We
+show some time there must have no atom.
+
+Suppose every time there has an atom. On a nondegenerate compact subinterval cover the times by the
+countable closed sets on which a specified closed rational disk of diameter less than \(1/8\) contains
+an atom of mass at least \(jm\), \(1\le j<k\). Closedness follows by subsequential convergence of
+positions and the closed-disk inequality on all small disks about the limiting position. By Baire there
+is such a disk and an open interval with that property. Choose the \emph{largest} index \(j\) for which
+this happens on any open subinterval. The times with a larger atom in any of the countably many disks
+now form a meagre set. Choose an interior time outside their union and a site of mass \(jm\) there. In
+a sufficiently small closed neighborhood of this site the mass stays strictly below \((j+1)m\) on a
+short interval, using a cutoff and continuity.
+
+For precision about persistence in this last neighborhood, first take the finite set of all sites of
+mass \(jm\) in the original Baire disk at the chosen time. Make disjoint such neighborhoods with the
+sites in their interiors. On a short interval all sites of mass at least \(jm\) in that disk lie in
+their union, by compactness and the same closed-set argument. One of these finitely many closed
+neighborhoods therefore contains such a site on an open subinterval. There it is unique, has constant
+mass \(jm\), and its position is continuous. The neighborhoods may be chosen with slightly larger
+buffers having the same strict upper bound. Section~\ref{sec:16} fixes the site and forbids the diffuse
+bump. This contradiction proves the claim.
+
+An atom-free time gives a smooth interval by \S~\ref{sec:17}. Its mass lies between \((k-1/2)m\) and
+\(\alpha<(k+1)m\). The spectrum makes it \(km\), impossible for \(k=2\) and excluded for \(k\ge3\).
+Thus the central slice is pure. Its quantized sites add to exactly \(km\). Every site lies in the
+closed unit disk, since omission of one loses at least \(m\). Their least enclosing radius is one by
+minimality, and their enclosing center is unique. Indeed two different centers of unit disks containing
+the sites would, by the squared-distance identity at their midpoint, give a smaller enclosing disk. In
+particular at least two distinct sites occur.
+
+\Needspace{6\baselineskip}
+\subsection{Variation of the radius and center}
+
+Uniformly for two times \(s,t\) in the strip with \(|t-s|\le H b_i(s)^2\), for each fixed \(H\),
+\begin{equation}\label{eq:44}
+       b_i(t)/b_i(s)\to1,\qquad |X_i(t)-X_i(s)|/b_i(s)\to0 .
+\end{equation}
+First take a small fixed \(H_0\). In \(b_i(s)\) units a slightly enlarged unit disk retains more than
+\(p_k\) and half-unit disks have the preceding bound for such times. The new radius is bounded above. A
+new center escaping these units costs at least \(p_k\) in addition to the retained mass. This exceeds
+the outer budget, since \(2p_k\ge(k+1)m>\alpha\). The same count is valid for all fixed intervals of
+the outer pole, including the equality of the thresholds when \(k=2\). A vanishing relative radius
+would give \(km-o(1)\) on a vanishing disk by the just proved result on the new slice, contradicting
+the half-unit bound at a bounded center. Thus at every time of this short limiting interval lying in
+the strip the whole visible \(km\) is a pure configuration. The proof of \S~\ref{sec:16} fixes it. The
+enclosing radius and center give \eqref{eq:44}, also for varying end times by uniform compact-test
+convergence. At an interval endpoint one can equivalently start at the later time and use the pure
+past, once comparability has been established. Iterating finitely many short steps proves \eqref{eq:44}
+and constancy of the limiting configuration over fixed times in these units whenever the times stay in
+the strip.
+
+If \(b_i(s_i)\ll r_i\ll1\) in the outer units, then over distances in time at most \(H r_i^2\) within an inner strip,
+\begin{equation}\label{eq:45}
+    \sup_t b_i(t)=o(r_i),\qquad
+    \sup_t |X_i(t)-X_i(s_i)|=o(r_i).
+\end{equation}
+The first follows by crossing between \(\epsilon r_i/2\) and \(\epsilon r_i\) and using \eqref{eq:44}.
+In the \(r_i\)-frame the centers cannot escape. A sufficiently large fixed disk retains more than
+\(p_k\) by \eqref{eq:19} from the \(km\) concentration at the initial time. Any escaping disk carries
+at least \(p_k\), again exceeding the budget. At every limiting time there is consequently an atom of
+mass at least \(km\), unique since the total is below \((k+1)m\). Its position is continuous by the
+closed-disk inequality and compactness of the centers. It is fixed by the path assertion of
+\S~\ref{sec:16} with \(a=km\). This proves \eqref{eq:45} up to the last slice by continuity. The proof
+needed no quantization of this possibly larger atom.
+
+\Needspace{7\baselineskip}
+\section{The residual mass between generations}\label{sec:19}
+
+We finish the induction at a specified time. No first crossing in the original solution is available at
+a general interior atom. Instead use a second minimum at the \emph{same} time.
+
+Suppose \(\alpha>km\) in \S~\ref{sec:18}. For \(0<\delta<\alpha-km\) take the minimum radius \(R_i\)
+for mass \(km+\delta\) at time zero, with the same center constraint as in \eqref{eq:43}. It tends to
+zero. We have \(b_i(0)=o(R_i)\). Indeed the two disks intersect for large \(i\) since their combined
+mass exceeds the budget. If the radii were comparable the larger disk would bring at least
+\(km+\delta\) into the \(b_i(0)\) limit on a fixed closed disk, which is impossible.
+
+Use \(R_i\) units at \(X_i(0)\), and denote the normalized functions again by \(b(s),X(s)\). The
+limiting family carries at least \(km\) at zero throughout compact backward intervals, by \eqref{eq:45}
+and the own-scale result of \S~\ref{sec:18}. Its total is at most \(\alpha\), and its zero slice has at
+least \(km+\delta\) inside the closed disk of radius three. On compact sets missing zero the
+convergence is smooth through time zero. Indeed, on fixed backward cylinders disjoint from zero the
+residual budget is at most \(\alpha-km+o(1)<m\) uniformly, by counting the inner disks first and using
+the outer pole. Apply \S~\ref{sec:3}.
+
+The following choice of parameters is also valid for a very small fractional excess. Fix a field
+tolerance \(\varepsilon\) sufficient for the quartic test below, depending only on the upper bound for
+\(k\). At time zero every open unit disk with bounded center has mass at most \(km+\delta\) by
+definition of \(R_i\). Cutoffs in these disks and \eqref{eq:19} give at most \(km+2\delta\) on the
+corresponding half disks throughout \([-c_\delta,0]\), where \(C\sqrt{c_\delta}<\delta\). Take radii
+well inside \(\sqrt{c_\delta}\). For some sufficiently small \(\delta\), then fixed large \(K_0\) and
+small \(r_0\), for large \(i\),
+\begin{equation}\label{eq:46}
+ \big||y-X|\nabla W(y,s)+4k(y-X)/|y-X|\big|\le\varepsilon
+ \quad\big(K_0 b(s)\le |y-X|\le4r_0,\ -c_\delta/2\le s\le0\big).
+\end{equation}
+Indeed failure gives \(\delta_j\downarrow0\), \(K_{0j}\to\infty\), \(r_{0j}/\sqrt{c_{\delta_j}}\to0\)
+and arbitrarily late offending frames, taking approximation indices last. At the offending radii all
+fixed past ages fit in the controlled strip. The lower mass follows from \eqref{eq:45}, with the
+offending time as base, and the upper bound holds on every compact in the new units. The source tends
+to precisely \(km\delta_0\). In \eqref{eq:4} the field of this fixed measure is \(-4k y/|y|^2\), with
+smooth convergence on compact annuli by regularity there. This proves \eqref{eq:46}. Once \(\delta\) is
+fixed we only restrict the radial range at the \emph{same} accuracy. For \eqref{eq:29} use
+\eqref{eq:45} separately, taking \(K\ge2K_0\), and reducing \(r_0\) if necessary.
+
+Apply the full construction of \S~\ref{sec:10} with this \(b,X\), \eqref{eq:44} in place of
+\eqref{eq:26}, and \eqref{eq:46} in place of \eqref{eq:28}. The implicit radial variable satisfies
+\[
+  \mathcal L\rho^4=\{4(4-4k)+O_M(\varepsilon)\}\rho^2\le-12\rho^2 .
+\]
+Here \(k\ge2\). The error from differentiating the center convolution can be chosen as small as the
+field tolerance independently. In particular, every inner cutoff and time interpolation in
+\eqref{eq:30} is legitimate on this earlier strip. For clarity, choose \(s_0=-h\), \(I=[-h/2,-h/4]\)
+with \(h\ll\min(r_0^2,c_\delta)\). For fixed large \(L\) the squared support radius is \(L^2
+b(t)^2+t-s\). The modified test is one on the inner disk and has integrated loss averaged over \(t\in
+I\) at most
+\[
+                   C_{K,M}|I|^{-1}(16/L^3+1/L).
+\]
+This is obtained at fixed \(s\) by splitting \(t-s\) at \(L b(s)^2\) as in \eqref{eq:30}. In particular
+no comparison of widely separated values of \(b\) is involved.
+
+The limiting family has total greater than \(km\). If it has only the central point on the earlier
+interval the initial integral exceeds \(km\) by a fixed amount. Otherwise smooth positivity off zero at
+an earlier time persists and spreads to every fixed small annulus before time zero. This follows from
+\eqref{eq:14} along paths in the punctured plane. Choose \(h\) small enough and use an annulus strictly
+inside \(B_{\sqrt{h/2}/4}\) at \(s_0\). As in \S~\ref{sec:10}, the central disks contribute at least
+\(km-o(1)\) and the annulus contributes a fixed positive amount, uniform in the end time and
+independent of the eventual fixed \(L\). Thus for either case the initial integral is at least
+\(km+\gamma\), \(\gamma>0\). At the end the support lies inside \(B_{2L b(t)}(X(t))\), with mass at
+most \(km+o(1)\) by \S~\ref{sec:18} on arbitrary prescribed slices. Choose \(L\) so the average loss is
+below \(\gamma/2\), then \(i\) sufficiently large for that \(L\). This contradicts \eqref{eq:30}. Hence
+\(\alpha=km\).
+
+The quantization induction is complete. The proof also applies to a stationary outer pole on a fixed
+parabolic strip with positive distance from the terminal time. Its own minimum radii go to zero
+relative to the parabolic scale, so all descendants used in \S\S~\ref{sec:17}--\ref{sec:19} are
+smaller-scale limits. For a single quantum use the slow zoom from \S~\ref{sec:17}. This gives the
+asserted local conclusion for every terminal mass smaller than the first obstructing total.
+
+\Needspace{7\baselineskip}
+\section{Exhaustion and the height criterion}\label{sec:20}
+
+\Needspace{6\baselineskip}
+\subsection{From integers to profiles}
+
+Suppose an isolated pole of mass \(km\) persists on an open strip, with no other mass in a
+neighborhood, and there are no obstructions of index through \(k\) among its descendants. At a
+specified interior time, zoom slowly so that the limit is the single constant pole on all fixed time
+intervals. This is possible for an originally stationary family. More generally on a strip with a fixed
+empty collar it follows by compact-test convergence and isolation, choosing the relative radius last by
+diagonalization. We only need stationary families here.
+
+For \(k=1\), use the argument of \S~\ref{sec:11}. The cutoff has total below \(2m\), \eqref{eq:11}
+gives the action bound on a short two-sided interval, and the pure pole over arbitrarily long fixed
+histories identifies the exterior field. Equal finite parts at the bracketing slices then give zero
+limiting action on the inner cylinder. The small-mass disk extraction at the prescribed time yields one
+profile and exhausts the atom. The use of a two-sided strip at this step is essential.
+
+For \(k\ge2\), apply \eqref{eq:43} at the specified time. The limiting family there is a fixed
+configuration of separated sites of masses \(j_1m,\ldots,j_em\), with \(e\ge2\), \(1\le j_l<k\), \(\sum
+j_l=k\). It is constant on every fixed two-sided interval by \eqref{eq:44}, since now the outer strip
+extends to both sides. Isolate each site by a further slow zoom and repeat the argument with its
+strictly smaller integer. There are finitely many steps and a common subsequence suffices. Widths in
+distinct children are negligible against their mutual distances. The disjoint large multiples of the
+leaf widths already attain the total in the limit, so no mass remains between successive scales.
+
+In the parabolic frame at each terminal atom use the strip about time \(-1\) given by \S~\ref{sec:16}.
+This gives the required \(o(d)\) location and width. The strict maximum selection and overlap argument
+of \S~\ref{sec:11} apply unchanged to the finite set of leaves. In particular the number of selected
+maxima is eventually constant even if the tree of relative distances depends on the subsequence. They
+give the full-time \(C^1\) labels and the fixed remainder of \eqref{eq:2}.
+
+\Needspace{6\baselineskip}
+\subsection{What a bounded-height disk can contain}
+
+Under \eqref{eq:2}, suppose \(r_i^2\sup_{B_{(1+\sigma)r_i}(x_i)} u(t_i)\le C\) for fixed \(\sigma>0\)
+on smaller scales. Pass to limits of the finitely many ratios of widths to \(r_i\) and of relative
+centers, allowing escape. The remainder contributes \(o(1)\) by absolute continuity. A profile much
+wider than \(r_i\) contributes \(o(1)\) by its height. A much narrower one contributing positive
+limiting mass must have center in the enlarged disk, contradicting the actual peak height there.
+Comparable widths at bounded distance occur at most once by separation. The one possible contribution
+is bounded above by
+\[
+           \frac{m}{1+c^2}<m\qquad(\lambda_i/r_i\ge c>0)
+\]
+by radial decrease and the centered disk integral. Consequently \eqref{eq:H} holds even at \(p=m\),
+also with \(\liminf\) of the original disk masses at least \(m\) in place of the eventual bound. For
+\(p<m\), center a disk of radius \(L\lambda_i\) on a selected maximum, with \(mL^2/(1+L^2)>p\). Its
+enlarged scaled height is bounded by the profile convergence. This proves the claimed sharp lower
+threshold. In particular a smooth interval carrying three or more quanta contradicts \eqref{eq:2} for
+every multiplicity.
+
+\Needspace{6\baselineskip}
+\subsection{Stationarity recovered}
+
+When there are no smooth obstructions, consider any nonzero limit on a smaller scale, at any interior
+time. By the just proved spatial expansion its slice is either a finite pure atomic measure or one
+translated, dilated \(Q\). Indeed any comparable-width contribution excludes all other finite-distance
+contributions by separation. If every slice is atomic, \S~\ref{sec:16} fixes the family. Otherwise the
+total is \(m\). On an open interval of smooth slices, write the density as \(Q_{\lambda(s),p(s)}\). The
+maximum equations give smooth parameters locally. With \(v=Q_{\lambda,p}\),
+\[
+ v_s=-\operatorname{div}(v B),\qquad
+ B=p'+(\lambda'/\lambda)(y-p),\qquad
+ \operatorname{div}(v\nabla(C-\log v))=\operatorname{div}(v B).
+\]
+The dilation part is excluded directly by angular integration on every circle about \(p\). The normal
+fluxes agree on the enclosed disk, hence the angular mean of \(\partial_r(C-\log v)\) is
+\((\lambda'/\lambda)r\). The left gradient is weak \(L^2\) by \eqref{eq:3} and the explicit formula.
+Integration on a radius-\(R\) annulus bounds its \(L^1\) norm by \(CR\), whereas a nonzero slope costs
+order \(R^3\). Thus \(\lambda'=0\). To exclude translation, test the two divergence expressions against
+a cutoff coordinate \(y_j\chi(y/R)\) and let \(R\to\infty\). This gives
+\[
+                m p'=\int v\nabla C .
+\]
+For the stronger conclusion use \(H=C-\log v-p'\cdot(y-p)\), so \(\operatorname{div}(v\nabla H)=0\). On
+\(R<|y-p|<2R\) subtract the annular mean \(H_R\). The planar \(W^{1,1}\) Sobolev--Poincaré inequality
+on this annulus gives \(\|H-H_R\|_2\le C(R+|p'|R^2)\). Testing with \(\chi_R^2(H-H_R)\), where
+\(\chi_R\) is one inside radius \(R\) and zero past \(2R\), bounds the interior weighted gradient
+square by
+\[
+      C R^{-6}(R+|p'|R^2)^2\longrightarrow0.
+\]
+Thus \(\nabla(C-\log v)=p'\) everywhere. The weak \(L^2\) bound forces \(p'=0\). A constant smooth
+profile cannot have an interior endpoint of its smooth interval by continuity and the uniform atom
+threshold. This proves stationarity on every smaller scale.
+
+For \(D_*<\infty\), a frame at bounded relative distance from a terminal atom is a fixed translation
+and scaling in the limit of the parabolic frame of \S~\ref{sec:16}. For centers escaping all terminal
+points in these units, \eqref{eq:2} gives a zero limit on compact sets. Thus every frame is stationary.
+This proves implication \(1\Rightarrow 2\) of Theorem~\ref{thm:A} via \S\S~\ref{sec:17}--\ref{sec:19}.
+Implication \(2\Rightarrow 3\) is immediate.
+
+Finally if there is no active frame, every pair of snapshot limits agrees. This implies \eqref{eq:P},
+and every limiting family is static. No smooth obstruction can occur. Indeed, a static smooth nonzero
+density \(V\) is bounded by small mass regularity, since a finite nonatomic measure has uniformly small
+masses on sufficiently small disks. Its field is \(K*V\) by \eqref{eq:4}, and it is positive by the
+strong maximum principle. Put
+\[
+  N(y)=-\frac{1}{2\pi}\int\log\frac{|y-z|}{1+|z|} V(z)\,dz .
+\]
+The potential tends to \(-\infty\) at infinity. A fixed disk carrying three quarters of the mass
+contributes a negative logarithm, the remaining mass costs at most its coefficient times
+\(\log(2+|y|)\) plus a bounded local singular integral. For \(G=Ve^{-N}\) one has
+\(\operatorname{div}(e^N\nabla G)=0\). Testing with \(\chi_R^2/G\) yields
+\[
+ \int \chi_R^2 e^N|\nabla\log G|^2\le4\int e^N|\nabla\chi_R|^2\to0 .
+\]
+The classification in Appendix~\ref{sec:A.2} gives one \(Q\) of mass \(m\). With obstructions excluded,
+the induction and exhaustion apply, and hence so does \eqref{eq:H}. This proves \(3\Rightarrow 1\) and
+completes both theorems.
+
+\Needspace{6\baselineskip}
+\subsection{A gap measured on disks and on time intervals}
+
+Under \eqref{eq:2} the bounded-height computation gives \(\mathcal B_\sigma\le m\). Fixed large
+multiples of one width give the reverse inequality by taking the supremum \emph{after} the sequence
+limit. If \eqref{eq:2} fails under \eqref{eq:P}, Theorem~\ref{thm:B} supplies an interval with smooth
+total \(jm\), \(j\ge3\). Taking arbitrarily large fixed disks in those units gives \(\mathcal
+B_\sigma\ge jm\). This proves the scalar gap. It does not assert that the upper branch is realized.
+
+There is also a single-radius version allowing omissions in time. Let \(p\in[m,3m)\), \(\sigma>0\) and
+\(A<\infty\). For a smaller-scale frame set
+\[
+  E_i(A)=\{s\in[-1,1]: U_i(s)(B_1)\ge p,\quad
+      r_i^2\sup_{B_{(1+\sigma)r_i}(x_i)}u(t_i+r_i^2 s)\le A\}.
+\]
+Under \eqref{eq:P}, \eqref{eq:2} is equivalent to \(|E_i(A)|\to0\) for every such frame and every fixed
+finite \(A\), with a single choice of \(p,\sigma\). Indeed \eqref{eq:H} even forces eventual emptiness
+for each frame, by choosing offending times and recentering. Conversely, on a smooth obstructing strip
+choose one fixed radius \(R\) with more than \(p\) at an interior time. By smooth convergence and
+continuity the same strict inequality and a uniform enlarged-disk height bound hold on a fixed positive
+length subinterval about that time. Rescale space by \(R\) and time by \(R^2\) and shorten to fit
+\([-1,1]\). In this new frame the sets contain a common interval for large indices with some finite
+\(A\). In particular isolated or vanishing-duration failures of the height test cannot by themselves
+account for loss of resolution.
+
+In the all-multiplicity argument the local cap below \(4m\) enters through transport on neighborhoods
+missing large concentrations and the corresponding path estimate. No hypothesis bounding the number of
+children, their relative scales or the total multiplicity enters the induction.
+
+\Needspace{7\baselineskip}
+\section{Finite action at the least obstructing mass}\label{sec:21}
+
+This section is a further consequence, independent of the induction's conclusion in the absence of
+obstructions. It separates an interval of smooth convergence from smoothness on the entire time axis.
+
+\begin{proposition}\label{prop:least}
+Suppose \eqref{eq:P} holds and there is a smooth obstruction. Choose the least index \(k_0\ge3\), let
+\(A=k_0m\), and put time zero in one such smooth interval. Keep the whole limiting family \(\nu_s\),
+\(-\infty<s<\infty\), in the same smaller-scale units. Then
+
+\begin{itemize}
+\item every atom, at any time, has mass exactly \(m\),
+\item the times with no atom are open and dense on the positive time axis,
+\item on every compact time interval the family has a limiting density flux \(J\) and signal derivative
+\(q\) with finite action
+\begin{equation}\label{eq:47}
+ \int |dJ/d(\nu_s\,ds)|^2\,d\nu_s\,ds+\tau\iint q^2\,dy\,ds<\infty.
+\end{equation}
+\end{itemize}
+Here \(\partial_s\nu=\operatorname{div}J=\tau\partial_s q-\Delta q\). The identity with the classical
+flux holds on regular open sets. No constitutive product at an atom is asserted. Action on the full
+real line need not be bounded by this argument.
+\end{proposition}
+
+\Needspace{6\baselineskip}
+\subsection{Smooth times further ahead}
+
+The diffuse part remains nonzero at every positive time. Otherwise a purely atomic last slice would
+force a purely atomic past by \S~\ref{sec:16}. Therefore every atom at a positive time has mass
+strictly below \(k_0m\). By minimality and \S\S~\ref{sec:17}--\ref{sec:19} these atoms are quantized.
+On any open positive interval the Baire argument of \S~\ref{sec:18} applies, using the upper index
+\(k_0-1\) and the uniform atom threshold. If there were an atom at every time it would produce a
+persistent atom of constant mass on a subinterval, contrary to \S~\ref{sec:16}. Atom-free times are
+open by tightness and regularity. In particular every given time has a strictly later smooth time.
+
+\Needspace{6\baselineskip}
+\subsection{Action bounds before a smooth slice}
+
+Use one sequence of large collars \(L_i\to\infty\) as in \S~\ref{sec:17}. In the original frame units
+let \(v_i,C_i\) denote the cut fields. Their total density mass is at most \(A+o(1)\) on compact time
+intervals. Since the local limiting mass equals \(A\) at every time, their densities are tight,
+uniformly on compact time intervals. To see this choose a large fixed disk capturing \(A-\varepsilon\)
+uniformly for the limit, enlarge slightly with a cutoff and pass to the sequence. This is a statement
+about the \emph{cut} fields. The scaled source norms here are \(O(L_i^{-2})\) in \(L^1\) for the
+density and \(O(L_i^{-1})\) in \(L^2\) for the signal, by using the regular collar in \(L_i\) units.
+
+Fix a later smooth time \(t\). By \S~\ref{sec:17}, \eqref{eq:11} gives a uniform upper bound for
+\(F_{r_*}(t)\) for some fixed \(r_*>0\) in the present units. Equations \eqref{eq:6}, \eqref{eq:10}
+bound the integrated action on every fixed earlier interval ending at \(t\) and bound \(F_{r_*}(s)\)
+above at each earlier time \(s\). Both estimates are uniform in \(i\) at fixed interval. The
+individual-atom version of \eqref{eq:13} gives quantization at every earlier time. Weak compactness of
+the flux measures and of the signal derivatives gives \eqref{eq:47} by diagonalization. Indeed the
+density action is the supremum over compact smooth vector tests \(b\) of \(2\int b\cdot dJ-\int
+|b|^2\,d\nu_s ds\), which gives lower semicontinuity and absolute continuity of \(J\). On compact sets
+the true signal derivatives differ from the cut derivatives by vanishing mean corrections. The
+distribution identities follow from the equations. Smooth compactness identifies the fields off atoms.
+
+\Needspace{6\baselineskip}
+\subsection{A multiple atom would cost a divergent logarithm}
+
+Fix \(s<t\), and write \(\nu_s=V\,dy+\sum_j a_j\delta_{z_j}\), where \(a_j\in m\mathbb N\). We claim
+\begin{equation}\label{eq:48}
+ \liminf_{r\downarrow0}\liminf_{i\to\infty}
+ \partial_{\log r} F_r(v_i,C_i)(s)
+ \ \ge\ \sum_j\left(\frac{a_j^2}{4\pi}-2a_j\right).
+\end{equation}
+Unlike \eqref{eq:25}, this comparison must not charge the diffuse mass in the Fisher term.
+
+For fixed \(r\) the smoothed densities converge in global \(L^2\) by tightness, translation continuity
+of the heat kernel and convergence on compact tests. As \(r\downarrow0\), a term \(rP_{r^2/2}V\) tends
+to zero in \(L^2\) by approximation in \(L^1\) by bounded compact densities. The separated atoms give
+the sum of squared masses divided by \(4\pi\) in \eqref{eq:7}. For the Fisher term choose a smooth
+squared cutoff supported away from the atom set in a fixed compact region, capturing all but
+\(\varepsilon\) of the diffuse mass in the limit. The retained densities have uniformly bounded Fisher
+information by smooth convergence, nonnegativity and the local Taylor inequality of
+Appendix~\ref{sec:A.1}. The complementary piece costs at most its mass divided by \(r^2\) after
+smoothing. Subadditivity and \(\varepsilon\downarrow0\) give the lower bound \(-2\sum a_j\) for the
+first term.
+
+For the signal square we give the global cancellation argument. At every fixed heat age \(h\ge0\), as
+\(r\to0\), the measure \(\nu_{s-\tau r^2h}\) viewed in \(r\) units at \(z_j\) tends to \(a_j\delta_0\).
+Otherwise choose violating radii \(r_n\downarrow0\). For each \(n\) approximate the limit at times
+\(s\) and \(s-\tau r_n^2h\) by the original sequence on the first \(n\) tests of a countable dense
+family in \(r_n\) units, including the test witnessing failure, to accuracy \(1/n\). The selected
+diagonal has last slice \(a_j\delta_0\), because the dilation of the fixed measure \(\nu_s\) at \(z_j\)
+has that limit. Section~\ref{sec:16} forces its pure past, a contradiction. In physical frame
+coordinates these measures converge narrowly to \(\nu_s\). Consequently for any fixed Gaussian or its
+fixed derivatives \(G\), writing \(G_r(x)=r^{-2}G(x/r)\),
+\begin{equation}\label{eq:49}
+ r\left\|G_r*\nu_{s-\tau r^2h}-\sum_j a_j G_r(\cdot-z_j)\right\|_2\longrightarrow0 .
+\end{equation}
+In fact each \(B_{\epsilon r}(z_j)\) contributes its atomic mass up to \(o(1)\) with translation error
+controlled by the \(L^2\) modulus of \(G\) at \(\epsilon\). After removing those balls the remaining
+nonnegative measures tend narrowly to the nonatomic \(V\,dy\). Their masses in any ball of radius
+\(Cr\) tend to zero uniformly in the center, by tightness and absence of atoms. The squared scaled
+convolution norm is the integral of \((G*\check G)((x-y)/r)\) against the pair measure. Its near part
+therefore vanishes, and increasing \(C\) kills the far part. Finally send \(\epsilon\) to zero.
+
+Apply \eqref{eq:4} with the smoothed Laplacian at age \(r^2/2\), truncating the heat history at
+\(Hr^2\). After multiplication by \(r\) the homogeneous part costs \(C/\sqrt H\). At fixed \(H,r\) let
+\(i\to\infty\) first. The source error vanishes by its \(L^2\) bound, and smoothing at positive age
+gives strong global convergence of the other forced terms. Change heat age to \(r^2h\) and use
+\eqref{eq:49} with \(G=\Delta G^{\mathrm{heat}}_{1/2+h}\) for \(0\le h\le H\). The uniform scaled norm
+bound is \(CM(1/2+h)^{-3/2}\). The resulting atomic integral is the difference of heat kernels at ages
+\((1/2+H)r^2\) and \(r^2/2\), weighted by the \(a_j\). The latter kernels cancel the smoothed density.
+The former cost \(O(H^{-1/2})\). Sending \(H\to\infty\) proves that the last square in \eqref{eq:7}
+tends to zero in the indicated iterated limit. This proves \eqref{eq:48}.
+
+Each term on the right of \eqref{eq:48} is \(2m n_j(n_j-1)\) for \(a_j=n_jm\). If any is positive, fix
+a small upper radius where the inner lower limit in \eqref{eq:48} stays strictly positive for every
+smaller radius. Integrate \eqref{eq:7} from a fixed smaller \(b\) to this upper radius, using the
+uniform bound \eqref{eq:6} and Fatou. The lower bound \eqref{eq:10} at \(b\) is independent of \(b\),
+and the upper bound at the upper radius follows from the one at \(r_*\) by \eqref{eq:6}. Sending
+\(b\downarrow0\) contradicts the resulting positive logarithmic term. This proves simplicity at every
+time.
+
+In particular the first possible obstruction at \(24\pi\) would give a family defined for all real
+times with locally finite action. At positive times it can have at most two simple atoms and it is
+smooth on an open dense set of times. This conclusion is stronger than smoothness on just one short
+interval. It does not preclude exceptional times or imply an eternal classical solution.
+
+\appendix
+\setcounter{secnumdepth}{2}
+\Needspace{9\baselineskip}
+\section{Analytic inputs}\label{sec:A}
+
+We prove the heat estimates, profile extraction and critical energy cancellation used in the preceding
+sections. The background tools are classical heat kernel estimates and interior parabolic regularity,
+Sobolev and Poincaré inequalities, fractional integration, weak compactness, and the standard harmonic
+and complex function results used below.
+
+\Needspace{6\baselineskip}
+\subsection{Heat estimates, small mass and differences of entropies}\label{sec:A.1}
+
+Start from a fixed positive regular slice. Its homogeneous gradient evolves from \(L^2\). In the forced
+part of \eqref{eq:4}, heat ages below \(a\) cost \(CM\sqrt a\) in \(L^1\) and older ages cost
+\(CM/\sqrt a\) in \(L^\infty\). Choose the latter to be half a distribution level to obtain the weak
+\(L^2\) bound. For the smoothed Laplacian use \(\int_0^\infty CM(h+s)^{-3/2}\,ds\), with smoothing age
+\(h\), and the homogeneous gradient estimate. Gaussian convolution of the weak gradient gives the
+remaining bound of \eqref{eq:3}. These estimates hold with the same constants under parabolic
+rescaling. Equicontinuous local distributional limits inherit them by testing on bounded sets and then
+exhaustion.
+
+Here are details of the local small mass criterion. On a backward cylinder of radius two, small enough
+mass on every slice bounds the density on the radius-one cylinder. Otherwise choose a sequence with
+slice bounds tending to zero and diverging inner maxima. Maximize the density times the square of the
+parabolic distance to the bottom and sides, taking regular tops. Scaling by the inverse square root of
+the selected density gives a backward unit cylinder with density at most four and top central value
+one. The drift solves a heat equation with divergence-form source given by the bounded density. After
+cutoff, the nearby source uses the gradient heat kernel, whose time-integrated translation modulus is
+Hölder of each order below one on smaller cylinders (split the ages at the square of the parabolic
+increment). Terms on the cutoff transition are separated in time or space, and moving derivatives to
+the kernel bounds them by the local space-time \(L^1\) norm of the drift from \eqref{eq:3}. Thus the
+drift is bounded and Hölder. Applying the same estimate to the density equation gives uniform
+continuity at the top center and hence fixed positive disk mass. This is a contradiction. It proves
+existence of a fixed threshold and bound. A second application and interior parabolic bootstrapping
+give derivative estimates on smaller cylinders, uniformly up to regular tops.
+
+For bounded smooth drift with bounded derivatives in unit cylinders, the density and each fixed number
+of its derivatives on a smaller cylinder are bounded by a constant times its space-time integral on the
+larger one. For the initial supremum estimate cut off on nested cylinders. The source is a sum of
+bounded coefficients times the density and divergences of such terms. On a finite time range the planar
+gradient heat kernel is in space-time \(L^q\) for \(1\le q<4/3\). Young's inequality gains any fixed
+amount below \(1/4\) in reciprocal integrability at each step, through \(L^\infty\) in finitely many
+steps. Uniform interior linear estimates then give the derivative version. Summation over unit squares
+with bounded overlap costs a constant times the mass on a bounded time strip. Nonnegativity and
+Taylor's formula on a slightly larger square yield \(|\nabla u|^2\le C u U_\nu\), where \(U_\nu\)
+bounds the density and its second derivatives there. These statements also apply to an ancient bounded
+solution with \eqref{eq:3} on every finite inner strip.
+
+For the entropy in \eqref{eq:5}, choose a reference \(w\) of the same mass obtained by convolving a
+regular starting density with a normalized \(e^{-\sqrt{1+|x|^2}}\). It has \(|\nabla\log w|\le1\). On
+each unit square of starting mass \(a\) one has \(w\ge c a\). The starting positive relative entropy
+there is bounded by \(Ca+a\log_+(\sup u/a)\le Ca+C\sup u\), summable by the preceding estimate. The
+negative part is bounded by \(w/e\). On compact regular strips the density and drift are bounded, and
+the Fisher and squared flux integrals in time are finite by the preceding estimates. Truncate \(z\log
+z-z+1\) by its tangent lines outside \([e^{-L},e^L]\), with \(z=u/w\). Integrate against \(w\) and
+differentiate using the continuity equation. For fixed \(L\) the derivative of the scalar integrand is
+bounded, so spatial cutoff errors vanish by the integrated \(L^1\) flux. Passing to the limit by
+monotone convergence for the entropy and Cauchy--Schwarz for the gradient terms gives the relative
+chain rule, with gradient \(\nabla\log u-\nabla\log w\). The same proof applies to the smoothed density
+with smoothed flux, by Jensen. Along the intervening heat evolution this gives
+\[
+ B_r(v)=H(v\mid w)-H(P_{r^2}v\mid w)
+                +\int v(\log w-P_{r^2}\log w),\qquad
+ H(f\mid w)=\int f\log(f/w).
+\]
+At heat time zero use lower semicontinuity and \(H(P_hv\mid P_hw)\le H(v\mid w)\), with
+\(\|\log(P_hw/w)\|_\infty=O(\sqrt h)\). The last difference is bounded and taken before pairing. Its
+derivative cancels the reference gradients. For compactly supported cutoffs one can equivalently work
+with absolute entropies and the source estimates of \S~\ref{sec:6}.
+
+The field differences have no zero-frequency difficulty. For example \(\|(I-P_h)C\|_2\le C\sqrt h\) by
+\eqref{eq:3}. On regular strips \(\Delta C,C_t\) are locally in time in global \(L^2\), by the forced
+heat energy inequality with an earlier slice and, for ancient solutions, the homogeneous bound
+\eqref{eq:3} after the initial delay. For a direct derivation Fourier transform the zero-data Duhamel
+term in space. At each frequency the multiplier for the Laplacian is a one-sided time convolution of
+\(L^1\) norm at most one. Plancherel gives the estimate, then use the signal equation. In the
+differentiated field difference keep \(I-P_{r^2}\) in place, as in \S~\ref{sec:2}. Smooth frequency
+truncation followed by this \(L^2\) estimate justifies differentiation in time. This yields
+\eqref{eq:5}--\eqref{eq:7} without assigning finite values to the two separate absolute energies.
+
+\Needspace{6\baselineskip}
+\subsection{Estimates on a slice and the single profile}\label{sec:A.2}
+
+Assume \eqref{eq:8}. Put \(h=\nabla C-K*v\), with \(K(y)=-y/(2\pi|y|^2)\). The kernel maps finite mass
+into weak \(L^2\) by the near/far split used in \ref{sec:A.1}. The curl of \(h\) is zero and its
+divergence is \(g\). Plancherel on the order-zero multipliers gives \(\|\nabla h\|_2\le C\|g\|_2\). To
+justify the origin in frequency space, subtract the gradient tensor given by these multipliers. The
+difference is polynomial, and testing against fixed translated and dilated smooth averages rules it out
+by the weak \(L^2\) bound for \(h\) and the \(L^2\) bound for the tensor. On unit disks the means of
+\(h\) are bounded, so Poincaré and planar Sobolev give every finite local \(L^p\) bound. In particular
+\(\|h\|_{L^2(B_r)}\le C\sqrt r\) for \(r\le1\). On rescaling at radius \(r\) this last norm is
+invariant in the new unit disk, while the norms of \(g,j/\sqrt v\) gain a factor \(r\).
+
+Let \(a=\int_{B_2}v\) be sufficiently small, \(D_2=\int_{B_2}|j|^2/v\). In unit coordinates
+\begin{equation*}\tag{A1}\label{eq:A1}
+                 \|v\|_{L^2(B_1)}\le C(a+\sqrt{aD_2}).
+\end{equation*}
+Apply the planar \(W^{1,1}\) inequality to \(\zeta^2v\), where \(\zeta=1\) on \(B_1\) with support in
+\(B_{3/2}\). In \(\nabla v=v(K*v+h)+j\) the distant field and cutoff derivative cost \(Ca\). Move one
+\(\zeta\) to the second variable in the near kernel term at cost \(Ca^2\). Fractional integration
+bounds the remainder by \(C\|\zeta v\|_{4/3}^2\le Ca\|\zeta^2v\|_2\). The \(h\) term costs
+\(C\|\zeta^2v\|_{4/3}\), absorbed by interpolation and Young. The flux costs \(C\sqrt{aD_2}\). These
+bounds are uniform on smaller scales in their own units.
+
+Fix such a small positive mass threshold. Its first enclosing radius \(l(x)\) is 1-Lipschitz by
+inclusion of disks where finite. If the mass is insufficient take it infinite. To extract at a
+vanishing concentration inside a larger disk where distance to the boundary divided by \(l\) is
+unbounded, take a point attaining at least half its supremum. The radius \(\lambda=l(x)\) there is
+small relative to the boundary distance, and on each fixed multiple of \(\lambda\) the mass radius is
+at least \(\lambda/4\) eventually. Thus after scaling, \eqref{eq:A1} gives local \(L^2\) bounds. The
+convolution on compact sets is locally bounded in all finite \(L^p\) by Young's inequality and a
+distant kernel split. The gradient equation gives \(W^{1,q}_{\mathrm{loc}}\) bounds for \(1<q<4/3\),
+since \(\sqrt v\in L^4_{\mathrm{loc}}\). Compactness gives strong local convergence for some \(p>2\).
+The far field from distances over \(R\) costs \(CM/R\). The limiting density \(V\) therefore solves
+\(\nabla V=V K*V\) with positive mass. The estimates are uniform on unit disks of the limit.
+Bootstrapping and integration of the first-order equation give a bounded smooth positive solution.
+
+The profile classification is a case of the finite-mass Liouville theorem of Chen and Li~\cite{ChenLi}.
+We include the argument for the field obtained here. Set \(f=\log V\). Then \(-\Delta f=e^f\) and
+\(\nabla f=K*V\) is bounded and tends to zero at infinity by kernel splitting and finite mass. In
+complex coordinates \(f_{zz}-f_z^2/2\) is entire holomorphic by the equation. Its average against any
+smooth normalized radial weight dilated about a point equals its value there. In the average the second
+derivative tends to zero by integration by parts and the square by decay. Thus \((e^{-f/2})_{zz}=0\).
+The real function \(e^{-f/2}\) has zero mixed derivative and equal pure second derivatives, hence is a
+scalar quadratic plus affine terms. Positivity, finite mass and substitution give \(V=Q_{\lambda,z}\).
+Translation and a fixed dilation of each extracted scale put this profile in unit form.
+
+\Needspace{6\baselineskip}
+\subsection{Separating profiles without a cap}\label{sec:A.3}
+
+Extract maximally many vanishing-radius profiles, allowing translations to infinity. Two are counted
+separately when their distance divided by the larger width tends to infinity. Strong local \(L^2\)
+convergence precludes a new concentration at a smaller scale at bounded distance in the units of an old
+width. Disjoint large multiples of the extracted widths limit the count to \(\lfloor M/m\rfloor\) (or
+the corresponding slice budget). After subsequences the small mass radius is at least
+\[
+            c\min\{1,\min_j\max(\lambda_j,|x-z_j|)\}.
+\]
+Indeed failure at bounded profile distance contradicts the local bounds. Otherwise use \ref{sec:A.2} in
+the disk of one quarter the displayed minimum before multiplication by \(c\) to get another separated
+profile. In particular all atoms have a selected center tending to them. Near one atom retain just
+those centers. At any scale between their widths and fixed distance, each center at bounded distance
+whose own scale is negligible contributes a mass of at least \(m\) in the new limit. For the limiting
+equation below, take intermediate radii \(r_i\to0\) and put a profile of width \(\lambda_i=o(r_i)\) at
+the origin. All other centers at bounded distance in these units have negligible widths by separation.
+The errors in \eqref{eq:8} vanish after this rescaling. The argument does not assert vacuum at a fixed
+exterior scale.
+
+Away from the limiting positions of these centers the preceding lower bound, \eqref{eq:A1} and
+\ref{sec:A.2} give local strong \(L^p\) convergence for some \(p>2\) and the equation \(\nabla V=V
+K*\mu\) for the remaining density, where \(\mu\) includes the poles. It must vanish. Otherwise it is
+positive on the connected complement and proportional to the exponential of the normalized log
+potential in \S~\ref{sec:20} with measure \(\mu\). Near a pole the contribution from the rest is
+bounded below, since \(|x-y|/(1+|y|)\) is bounded above locally in \(x\). The pole alone forces a
+nonintegrable singularity of order at least four. The Newtonian fields converge uniformly on compact
+sets away from the limiting sites, by the local \(L^p\) bound, weak convergence on separated compact
+sets and the far kernel bound.
+
+This still requires summing the mass on intervening annuli. Group the centers tending to the atom by
+rescaling by their diameter, splitting coincident limiting locations and repeating. Singleton scales
+are widths, and the outer parent scale can be taken fixed and small. For an edge of this finite tree
+let the scales be \(b\ll B\) and put a child member at the origin. Uniformly on \(Lb\le r\le B/L\) for
+sufficiently large \(L\) and then large indices, the annular Newtonian field satisfies
+\(x\cdot(K*v)(x)\le-3\). Otherwise choose \(L\to\infty\) and an offending radius. In its units the only
+finite site is the origin with at least one quantum. The preceding argument gives its pure pole field,
+a contradiction. Also \(r\|v\|_{L^2(r<|x|<2r)}\le C\) by the mass-radius bound.
+
+Use a radial cutoff \(\chi\) on this range, one except at the two factor-two ends, \(|x||\nabla\chi|\le
+C\). Test the gradient equation with \(\chi x\). Since \(2+x\cdot(K*v)\le-1\), integration by parts
+gives
+\[
+         \int\chi v\le C\int_{\mathrm{ends}}v+C\sqrt{B/L}+CB/L .
+\]
+The \(h\) error is a geometric sum of \(C\sqrt r\) by Cauchy--Schwarz, and the flux costs \(CB/L\). At
+fixed \(L\) the parts of each branching scale on compact sets avoiding its children have vanishing
+mass. At singleton scales the inner ends are profile tails as \(L\to\infty\). The outermost end lies at
+a fixed small annulus missing the limiting atom, with limiting mass tending to zero as \(L\to\infty\).
+Radii may be slightly enlarged for closed-set bounds. Cover by these necks, node regions away from the
+children and singleton disks, allowing fixed-factor overlaps. Taking the limits in this order exhausts
+the atom. This proves the full slice assertion, including the case of many sites at several distinct
+scales.
+
+\Needspace{6\baselineskip}
+\subsection{Critical cancellation and convergence of the finite part}\label{sec:A.4}
+
+Center one extracted profile at zero with width \(\lambda\). Up to a small fixed radius or a sixteenth
+of the nearest separation, whichever is smaller, put \(V(r)=\int_{B_r}v\). For a sufficiently large
+fixed \(K_0\) and \(r\ge K_0\lambda\),
+\begin{equation*}\tag{A2}\label{eq:A2}
+ |V(r)-m|\le C\left(\sqrt r+\int_{r\le|y|\le4r}v
+               +\int_{|y|>4r}\frac r{|y|}v(y)\,dy\right).
+\end{equation*}
+Indeed test with the gradient of \(|x|^2\chi(x/r)\), cutting off between radii one and two in the
+scaled variable. The Newtonian double integral symmetrizes by replacing the test gradient by half its
+difference. The inside virial is \(4V(r)-V(r)^2/(2\pi)\). The Hessian is bounded, so a transition
+variable costs a constant times its mass. The distant variable costs the last integral. The flux costs
+\(Cr\), and the \(h\) term costs \(C\sqrt r\) by \eqref{eq:A1} on dyadic annuli and the core bound
+\(\lambda\|v\|_{L^2(B_{2\lambda})}\le C\). Divide by \(V(r)/(2\pi)\ge m/(4\pi)\). Integration in
+\(dr/r\) gives a bounded absolute mass error. At an isolated pure atom of mass \(m\) it gives more. For
+\(K\ge K_0\) and \(0<\rho<R/4\) inside the isolating region,
+\[
+ \int_{K\lambda}^{\rho}|V(r)-m|\,dr/r
+ \le C\sqrt\rho+C\int_{K\lambda\le |y|\le R}v+CM\rho/R .
+\]
+Use Fubini in the two error integrals. The upper limit at fixed \(R,K\) of the middle mass is at most
+the profile tail past \(K\). First increase the sequence index, then \(K\), then decrease \(\rho\).
+
+Under the unit-ball cap below \(2m\), the profiles are separated by a fixed positive distance, since
+two nearby full profiles violate the cap. Work on a fixed small core disk \(B\) containing one profile.
+For the entropy subtract \(2\int_\lambda^1 V_B(r)\,dr/r\), where the layer integral uses the mass in
+\(B\cap B_r\) and \(B\) lies within radius one of the center. The remainder is \(\int_B
+v\log(v\max(|x|,\lambda)^2)\). Its positive part is bounded by \eqref{eq:A1} squared on each scaled
+annulus. More precisely the cost is bounded by \(C(a_j^2+r_j^2 a_j D_j)\) with enlarged-ring mass
+\(a_j\) and flux cost \(D_j\) on bounded-overlap enlargements. Use the core estimate on the innermost
+disk. For a ring of mass \(q_j\) the negative part costs \(Cq_j+q_j\log_+(1/q_j)\) by Jensen. With
+\(N\) rings and \(w_j=\min(j,N-j)\), integration by parts against a tent in logarithmic radius gives
+\[
+     \sum w_j q_j\le C\left(\sum q_j+\int |V(r)-m|\,dr/r\right).
+\]
+The tent is zero at both endpoints and rounding costs a bounded multiple of the mass. Finite initial
+multiples of the width cost a constant if the lower endpoint precedes \(K_0\lambda\). Relative entropy
+against weights proportional to \(e^{-w_j}\) gives, with \(q=\sum q_j\),
+\[
+  \sum q_j\log(1/q_j)\le q\log(1/q)+q\log\sum e^{-w_j}+\sum w_jq_j .
+\]
+The exponential sum is uniformly bounded. Terms with \(q_j>1\) change the bound by at most \(q\log_+
+M\). On the shortened annuli \([K\lambda,\rho]\) of a pure atom all the error terms tend to zero by the
+stronger estimate above, including fixed enlargements at the ends.
+
+For the log interaction let \(P(r)\) be the mass of ordered pairs in \(B^2\) with separation below
+\(r\). For \(r\ge\lambda\) sandwich it between \(V_B(r/2)^2\) and \(V_B(3r)^2+C\int_{|x|>2r,\,x\in
+B}(r/|x|)v(x)\,dx\). The upper bound follows since the inner disk mass around such an \(x\) is at most
+\(Cr/|x|\) by the annular \(L^2\) estimate. Integrate in \(dr/r\), using Fubini as in \eqref{eq:A2}.
+Below \(\lambda\) use \(P(r)\le\pi r^2\|v\|_{L^2(B)}^2\). Thus the leading entropy and log pair
+integral are \(2m\log(1/\lambda)\) and \(m^2\log(1/\lambda)\), respectively, with bounded errors.
+
+At a pure isolated pole of mass \(m\), the errors converge to the corresponding unit profile integrals.
+For the entropy use the layer subtraction above, local strong convergence in width units, the vanishing
+shortened-ring estimates, and convergence to vacuum on fixed outer rings with bounded \(L^2\). For the
+pair integral subtract \(m^2\mathbf1_{r>\lambda}\) from \(P(r)\). The range below \(\lambda/K\) costs
+\(O(K^{-2})\). On \([\lambda/K,K\lambda]\) the pair law converges by local profile convergence,
+exhaustion and zero mass of distance spheres for the smooth profile. On \([K\lambda,\rho]\) the same
+mass-error bounds apply with shifted endpoints. Fixed radii use dominated convergence. In particular
+\[
+ \begin{aligned} &\int_B v\log v-\frac1{4\pi}\iint_{B^2}v(x)v(y)\log\frac1{|x-y|}\,dx\,dy\\
+ &\qquad \longrightarrow
+ \int Q\log Q-\frac1{4\pi}\iint Q(x)Q(y)\log\frac1{|x-y|}\,dx\,dy . \end{aligned}
+\]
+The right side is invariant under translation and dilation. The proof is local whenever the hypotheses
+hold on a slightly larger disk, since all the outer interactions in \eqref{eq:A2} were estimated by the
+mass bound.
+
+Finally, to compare the whole-plane heat drop to the local entropy, put \(h_1(z)=\mathbf1_{z>1}(z\log
+z-z+1)\). Its heat drop is bounded above by \(B_1\) by the heat chain rule, and \(\int h_1(P_1v)\le
+C\). In the reverse direction partition smoothly into the core disks and the exterior with bounded
+square-root derivatives. The heat drop is subadditive by Cauchy--Schwarz on the Fisher information. The
+core pieces cost at most their truncated entropies plus a constant by the Gaussian tail of their heat
+images. On the exterior there is a uniform \(L^2\) bound by \eqref{eq:A1} and the mass-radius estimate.
+For a square-root cutoff \(\zeta\) integrate the flux square to get
+\[
+ \int\zeta^2 |\nabla v|^2/v
+ =\int\zeta^2 |j|^2/v+2\int\zeta^2v(v-g)
+   -4\int\zeta v\nabla\zeta\cdot\nabla C-\int\zeta^2v|\nabla C|^2 .
+\]
+Young's inequality with the last term and an exhausting cutoff give bounded exterior Fisher
+information, also for \(\zeta^2v\). Heat convolution decreases it. Thus \(B_1=\int h_1(v)+O(1)\). The
+exterior interactions are bounded by \(L^2\), kernel integrability and separation from inner cores. The
+two leading logarithms cancel since \(m^2/(4\pi)=2m\), and \(\int gG_1g\le\|g\|_2^2\). This proves the
+capped assertion of \S~\ref{sec:2}. The exterior Fisher argument only needs the exterior \(L^2\) bound,
+so it also applies to the uncapped estimate \eqref{eq:9}.
+
+\Needspace{22\baselineskip}
+\section*{Author contributions and AI disclosure}
+\pdfbookmark[1]{Author contributions and AI disclosure}{disclosure}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\Needspace{13\baselineskip}
+\pdfbookmark[1]{References}{references}
+\begin{thebibliography}{9}
+
+\bibitem{CalvezCorrias}
+V.~Calvez and L.~Corrias,
+\href{https://doi.org/10.4310/CMS.2008.v6.n2.a8}{The parabolic-parabolic Keller--Segel model in \(\mathbb{R}^2\)},
+\emph{Commun. Math. Sci.} \textbf{6} (2008), no.~2, 417--447.
+
+\bibitem{ChenLi}
+W.~Chen and C.~Li,
+\href{https://doi.org/10.1215/S0012-7094-91-06325-8}{Classification of solutions of some nonlinear elliptic equations},
+\emph{Duke Math. J.} \textbf{63} (1991), no.~3, 615--622.
+
+\bibitem{KellerSegel}
+E.~F. Keller and L.~A. Segel,
+\href{https://doi.org/10.1016/0022-5193(70)90092-5}{Initiation of slime mold aggregation viewed as an instability},
+\emph{J. Theoret. Biol.} \textbf{26} (1970), no.~3, 399--415.
+
+\end{thebibliography}
+\end{document}
