@@ -209,7 +209,7 @@ def fixed_cubic():
         check(e**5/e**3 == e**2 and e/e**3 > 1, "order of inner limits")
 
 
-def p1_regressions():
+def scale_margins():
     # Infinite-moment model. These finite sums do not test the Gaussian PDE.
     for n in range(2, 60):
         a = [Q(1, 2**j) for j in range(1, n+1)]
@@ -332,7 +332,7 @@ def height_gap():
     for k, L in product((3, 4, 12, 100), (1, 4, 16, 1024)):
         check(Q(k*L**2, 1+L**2)<k, "finite disk can miss exact total")
         check(Q(1, 2*L**2)>0, "fixed-width time window survives change of units")
-    # Angular dilation and weighted harmonic cutoff exponents in section 20.
+    # Auxiliary growth and cutoff exponents for moving copies of a profile.
     for R in (2, 8, 128, 2**60):
         check(Q(R**3, R) == R**2, "annular dilation growth")
         check(Q((R+R*R)**2, R**6) <= Q(4, R**2), "translation cutoff decay")
@@ -376,7 +376,7 @@ def logarithmic_cost():
     for z, H in product((Q(1, 2), Q(3, 4), Q(17, 19)), (1, 2, 9, 36)):
         forced = sum(z**(2*h+3)-z**(2*h+1) for h in range(H))
         check(z+forced == z**(2*H+1), "smoothed density cancels young history")
-    # Discrete autocorrelation underlying (49).
+    # Additional check of the pair representation for a discrete kernel.
     sites = ((-1,Q(1, 5)), (1,Q(3)), (3,Q(7, 4)))
     G = {-2:Q(1), -1:Q(-3), 0:Q(1), 1:Q(1)}
     def conv(x):
@@ -388,11 +388,71 @@ def logarithmic_cost():
     check(lhs == rhs, "ordered pair representation of the squared norm")
 
 
+def forward_radius():
+    # The comparison constant in (44) need not be uniform in H.
+    for H in (2, 7, 33, 100):
+        for lower in (Q(1, 2), Q(1, 3*H**2), Q(1, 2**(H+10))):
+            L = H/lower
+            for b2 in (Q(3, 17), Q(1, 2**200), Q(12)):
+                split = H*b2
+                near = split*b2/(L**2*lower**2*b2)**2
+                far = b2/split
+                check(near == H/(L*lower)**4, "forward comparison cost")
+                check(near+far <= Q(2, H), "separate H and L")
+    # Infimum of squared radii plus time distance on finite grids.
+    for n in (5, 13, 27):
+        times = [Q(i*i, n*n) for i in range(n)]
+        b2 = [Q(1+(i*7) % 8, n*n) for i in range(n)]
+        g = [min(b+abs(t-u) for b, u in zip(b2, times)) for t in times]
+        check(all(b/8 <= h <= b for b, h in zip(b2, g)), "radius envelope")
+        for i, j in combinations(range(n), 2):
+            check(abs(g[i]-g[j]) <= abs(times[i]-times[j]), "Lipschitz infimum")
+
+
+def annulus_bound():
+    # Shrink the disk at larger height until it qualifies at smaller height.
+    for A in (Q(1, 10**6), Q(4), Q(10**8)):
+        for ratio in (Q(1, 100), Q(2, 3), Q(999, 1000)):
+            B = A*ratio
+            cost = A*(1-ratio)
+            change = 8*A/(8+A)-8*B/(8+B)  # disk mass in units of pi
+            check(0 < change <= cost == A-B, "height Lipschitz bound")
+    # The centered profile test alone does not cover centers outside the disk.
+    for a, b in product((Q(1, 1000), Q(1, 7), Q(1), Q(23), Q(10**5)),
+                        (Q(0), Q(1, 53), Q(1), Q(99))):
+        # a = squared width, b = squared distance of center to the disk.
+        w = a+b
+        mass = (b+1)/(w+1)-b/w
+        check(mass == a/(w*(w+1)), "annular mass in quanta")
+        for multiple in (1, 3, 10**6):
+            A = multiple*8*a/w**2
+            bound = min(1, A*w/8)/(1+w)
+            check(mass <= bound <= A/(8+A), "height envelope")
+            check((mass == A/(8+A)) == (b == 0 and multiple == 1),
+                  "centered saturation in annulus comparison")
+
+
+def layer_counts():
+    # Finite mass accounting at a pure split or a diffuse slice.
+    for k in range(2, 70):
+        p = k-Q(1, 2)
+        check([j for j in range(k+2) if p <= j < k+1] == [k],
+              "visible integer window")
+        if k >= 3:
+            for simple_atoms in range(k):
+                diffuse = k-simple_atoms
+                check(diffuse >= 1 and 1+simple_atoms <= k, "mixed slice count")
+                check(diffuse+simple_atoms == k, "mixed slice budget")
+        for a in range(1, k):
+            check(max(a, k-a) < k and a+(k-a) == k, "pure descent")
+
+
 def main():
     tests = (bubble, energy, matching, scales, deficit, moving_test, bump,
              negative_power, signal_criterion, triple_selector, exterior_clock,
-             fixed_cubic, p1_regressions, exceptional_set, local_clock, branch_counts,
-             enclosing_center, height_gap, heat_square, logarithmic_cost)
+             fixed_cubic, scale_margins, exceptional_set, local_clock, branch_counts,
+             enclosing_center, height_gap, heat_square, logarithmic_cost,
+             forward_radius, annulus_bound, layer_counts)
     for test in tests:
         test()
         print("PASS", test.__name__)
